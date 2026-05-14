@@ -58,7 +58,7 @@ export function Footer() {
               </a>
               <a className="flex items-center gap-2 transition hover:text-white" href="https://instagram.com/" target="_blank" rel="noreferrer">
                 <InstagramIcon />
-                Instagram*
+                Нельзяграм*
               </a>
             </div>
           </div>

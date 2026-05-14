@@ -23,7 +23,7 @@ export function CookieBanner() {
   return (
     <div className="fixed bottom-4 left-4 right-4 z-[80] max-w-md rounded-3xl border border-[#eeeaf7] bg-white/88 p-4 text-[#1d122d] shadow-[0_24px_70px_rgba(29,18,45,0.12)] backdrop-blur-xl sm:left-6 sm:right-auto">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-6">Мы используем cookies для корректной работы сайта.</p>
+        <p className="text-sm leading-6">Мы используем cookies 🍪 для корректной работы сайта.</p>
         <button
           type="button"
           onClick={acceptCookies}

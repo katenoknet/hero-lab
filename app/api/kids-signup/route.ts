@@ -10,55 +10,78 @@ type KidsSignupPayload = {
   comment?: string;
 };
 
-const requiredGoogleSheetsEnv = [
-  "GOOGLE_SHEETS_SPREADSHEET_ID",
-  "GOOGLE_SHEETS_CLIENT_EMAIL",
-  "GOOGLE_SHEETS_PRIVATE_KEY",
-  "GOOGLE_SHEETS_SHEET_NAME"
-] as const;
+const requiredTelegramEnv = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"] as const;
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function valueOrDash(value?: string) {
+  return value?.trim() ? escapeHtml(value.trim()) : "—";
+}
+
+function createTelegramMessage(data: KidsSignupPayload) {
+  return [
+    "📝 <b>Новая заявка HERO LAB KIDS</b>",
+    "",
+    `<b>Имя родителя:</b> ${valueOrDash(data.parentName)}`,
+    `<b>Телефон:</b> ${valueOrDash(data.phone)}`,
+    `<b>Telegram / WhatsApp:</b> ${valueOrDash(data.messenger)}`,
+    `<b>Имя ребенка:</b> ${valueOrDash(data.childName)}`,
+    `<b>Возраст ребенка:</b> ${valueOrDash(data.childAge)}`,
+    `<b>Формат участия:</b> ${valueOrDash(data.format)}`,
+    `<b>Комментарий:</b> ${valueOrDash(data.comment)}`
+  ].join("\n");
+}
 
 export async function POST(request: Request) {
   const data = (await request.json()) as KidsSignupPayload;
-
-  const missingEnv = requiredGoogleSheetsEnv.filter((key) => !process.env[key]);
+  const missingEnv = requiredTelegramEnv.filter((key) => !process.env[key]);
 
   if (missingEnv.length > 0) {
-    console.warn("Kids signup was not saved. Google Sheets is not configured.", {
-      missingEnv,
-      data
+    console.warn("Kids signup was not sent. Telegram is not configured.", {
+      missingEnv
     });
 
     return NextResponse.json(
       {
         ok: false,
-        error: "Google Sheets integration is not configured. Submission was not saved.",
+        error: "Telegram integration is not configured. Submission was not sent.",
         missingEnv
       },
       { status: 501 }
     );
   }
 
-  // TODO: Install and configure Google Sheets integration.
-  // Required environment variables:
-  // - GOOGLE_SHEETS_SPREADSHEET_ID: target spreadsheet id.
-  // - GOOGLE_SHEETS_SHEET_NAME: target sheet/tab name, for example "Kids Signups".
-  // - GOOGLE_SHEETS_CLIENT_EMAIL: Google service account client_email.
-  // - GOOGLE_SHEETS_PRIVATE_KEY: Google service account private_key.
-  //
-  // TODO: Append a row with:
-  // timestamp, parentName, phone, messenger, childName, childAge, format, comment.
-  // Recommended implementation:
-  // 1. Add the `googleapis` package.
-  // 2. Create a JWT auth client from GOOGLE_SHEETS_CLIENT_EMAIL and GOOGLE_SHEETS_PRIVATE_KEY.
-  // 3. Use sheets.spreadsheets.values.append with USER_ENTERED valueInputOption.
-
-  console.warn("Kids signup received, but Google Sheets append is not implemented yet.", data);
-
-  return NextResponse.json(
-    {
-      ok: false,
-      error: "Google Sheets append is not implemented yet. Submission was not saved."
+  const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
     },
-    { status: 501 }
-  );
+    body: JSON.stringify({
+      chat_id: process.env.TELEGRAM_CHAT_ID,
+      text: createTelegramMessage(data),
+      parse_mode: "HTML",
+      disable_web_page_preview: true
+    })
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.error("Telegram signup delivery failed.", errorText);
+
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Telegram delivery failed. Submission was not sent."
+      },
+      { status: 502 }
+    );
+  }
+
+  return NextResponse.json({ ok: true });
 }
