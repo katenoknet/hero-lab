@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 
 type KidsSignupPayload = {
+  inquiryType?: string;
+  productTitle?: string;
+  name?: string;
+  telegram?: string;
+  topic?: string;
   parentName?: string;
   phone?: string;
   messenger?: string;
@@ -25,6 +30,17 @@ function valueOrDash(value?: string) {
 }
 
 function createTelegramMessage(data: KidsSignupPayload) {
+  if (data.inquiryType) {
+    return [
+      "🎬 <b>Новая заявка HERO LAB</b>",
+      "",
+      `<b>Формат:</b> ${valueOrDash(data.productTitle)}`,
+      `<b>Имя:</b> ${valueOrDash(data.name)}`,
+      `<b>Telegram:</b> ${valueOrDash(data.telegram)}`,
+      `<b>Запрос:</b> ${valueOrDash(data.topic)}`
+    ].join("\n");
+  }
+
   return [
     "📝 <b>Новая заявка HERO LAB KIDS</b>",
     "",
