@@ -18,8 +18,15 @@ type FormatCard = {
   subtitle: string;
   text: string;
   meta: string;
+  prices: {
+    label?: string;
+    value: string;
+    note?: string;
+  }[];
   action: string;
   tone: string;
+  accent: string;
+  visual: "start" | "kids" | "session";
   href?: string;
   inquiry?: Inquiry;
 };
@@ -30,24 +37,34 @@ const formats: FormatCard[] = [
     subtitle: "Первый вход в AI-storytelling",
     text: "Мини-лаборатория для тех, кто хочет почувствовать язык промтов, cinematic AI-видео и визуального мышления.",
     meta: "self-paced",
+    prices: [{ value: "$40 / 4 000 ₽" }],
     action: "Начать обучение",
     href: startUrl,
-    tone: "from-[#ffffff] via-[#faf8ff] to-[#eef0ff]"
+    tone: "from-[#ffffff] via-[#f8f6ff] to-[#eef4ff]",
+    accent: "text-[#6e59d9]",
+    visual: "start"
   },
   {
     title: "HERO LAB KIDS",
     subtitle: "AI-лаборатория для детей",
-    text: "Детский вход в мир HERO LAB: герой, история, визуальная вселенная и первый мини-мультфильм.",
+    text: "Герой, мир и первый мини-мультфильм в playful cinematic формате.",
     meta: "10–13 лет",
+    prices: [
+      { label: "Open Day", value: "5 000 ₽" },
+      { label: "Intensive", value: "25 000 ₽" }
+    ],
     action: "Подробнее",
     href: "/kids",
-    tone: "from-[#ffffff] via-[#fbfaff] to-[#f4efff]"
+    tone: "from-[#ffffff] via-[#fff8fd] to-[#eefaf2]",
+    accent: "text-[#d6409f]",
+    visual: "kids"
   },
   {
     title: "INDIVIDUAL CREATIVE SESSION",
     subtitle: "Персональная визуальная трансформация",
-    text: "Глубокая creative session для истории, нового образа, контента, позиционирования и проявленности.",
+    text: "1:1 работа с образом, историей и новым визуальным проявлением.",
     meta: "1:1 session",
+    prices: [{ value: "$250 / 25 000 ₽", note: "2 часа" }],
     action: "Записаться",
     inquiry: {
       title: "INDIVIDUAL CREATIVE SESSION",
@@ -55,7 +72,9 @@ const formats: FormatCard[] = [
       fieldLabel: "Что хотите разобрать?",
       inquiryType: "session"
     },
-    tone: "from-[#ffffff] via-[#f8f6ff] to-[#edf4ff]"
+    tone: "from-[#18121f] via-[#241934] to-[#07050b]",
+    accent: "text-[#c7b8ff]",
+    visual: "session"
   }
 ];
 
@@ -172,27 +191,50 @@ export function HomeUniverse() {
             {formats.map((format) => (
               <article
                 key={format.title}
-                className={`group relative min-h-[520px] overflow-hidden rounded-[2rem] border border-[#eeeaf7] bg-gradient-to-br ${format.tone} p-6 shadow-[0_22px_70px_rgba(29,18,45,0.08)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:border-[#cfc4ff] hover:shadow-[0_34px_110px_rgba(83,57,150,0.16)]`}
+                className={`group relative min-h-[405px] overflow-hidden rounded-[1.75rem] border p-5 shadow-[0_22px_70px_rgba(29,18,45,0.08)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_34px_110px_rgba(83,57,150,0.16)] ${
+                  format.visual === "session"
+                    ? "border-white/10 bg-gradient-to-br text-white"
+                    : "border-white/70 bg-gradient-to-br text-[#14101d]"
+                } ${format.tone}`}
               >
-                <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-[#b9a7ff]/20 blur-3xl transition duration-500 group-hover:bg-[#b9a7ff]/40" />
-                <div className="relative flex h-full flex-col justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase text-[#7a62b7]">{format.meta}</p>
-                    <h3 className="mt-5 text-3xl font-semibold leading-tight">{format.title}</h3>
-                    <p className="mt-4 text-xl leading-7 text-[#4e405f]">{format.subtitle}</p>
+                <div className="pointer-events-none absolute -right-20 -top-14 h-56 w-56 rounded-full bg-white/30 blur-3xl transition duration-500 group-hover:scale-125" />
+                <div className="pointer-events-none absolute -bottom-24 left-8 h-52 w-52 rounded-full bg-[#b9a7ff]/20 blur-3xl transition duration-500 group-hover:bg-[#b9a7ff]/35" />
+
+                <div className="relative grid h-full grid-rows-[auto_1fr_auto] gap-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${format.accent}`}>{format.meta}</p>
+                    <span
+                      className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur ${
+                        format.visual === "session"
+                          ? "border-white/15 bg-white/10 text-white/70"
+                          : "border-white/70 bg-white/45 text-[#7a62b7]"
+                      }`}
+                    >
+                      experience
+                    </span>
                   </div>
 
-                  <div className="my-10 aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#171120]">
-                    <div className="h-full w-full bg-[radial-gradient(circle_at_28%_22%,rgba(255,255,255,.45),transparent_9rem),radial-gradient(circle_at_76%_18%,rgba(185,167,255,.58),transparent_12rem),linear-gradient(145deg,#171120,#5d4a96_58%,#ffffff_100%)] transition duration-700 group-hover:scale-110" />
+                  <div className="grid items-center gap-4 sm:grid-cols-[1fr_140px] lg:grid-cols-1 xl:grid-cols-[1fr_132px]">
+                    <div className="relative z-10">
+                      <h3 className="max-w-[14rem] text-[1.72rem] font-semibold leading-[1.03]">{format.title}</h3>
+                      <p className={`mt-3 text-lg font-semibold leading-6 ${format.visual === "session" ? "text-white/80" : "text-[#4e405f]"}`}>
+                        {format.subtitle}
+                      </p>
+                      <p className={`mt-3 max-w-[17rem] text-sm leading-6 ${format.visual === "session" ? "text-white/60" : "text-[#74677f]"}`}>
+                        {format.text}
+                      </p>
+                      <PriceBadges prices={format.prices} visual={format.visual} />
+                    </div>
+                    <FormatVisual visual={format.visual} />
                   </div>
 
-                  <div>
-                    <p className="text-base leading-7 text-[#74677f]">{format.text}</p>
+                  <div className="flex items-end justify-between gap-4">
+                    <div className={`h-px flex-1 ${format.visual === "session" ? "bg-white/12" : "bg-[#d8d2ec]"}`} />
                     {format.inquiry ? (
                       <button
                         type="button"
                         onClick={() => setActiveInquiry(format.inquiry!)}
-                        className="mt-7 rounded-full bg-[#14101d] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2b1a43]"
+                        className="shrink-0 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#14101d] shadow-[0_14px_42px_rgba(199,184,255,0.18)] transition hover:-translate-y-0.5 hover:bg-[#f4f1ff]"
                       >
                         {format.action}
                       </button>
@@ -201,7 +243,7 @@ export function HomeUniverse() {
                         href={format.href ?? "#"}
                         target={format.href?.startsWith("http") ? "_blank" : undefined}
                         rel={format.href?.startsWith("http") ? "noreferrer" : undefined}
-                        className="mt-7 inline-flex rounded-full bg-[#14101d] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2b1a43]"
+                        className="shrink-0 rounded-full bg-[#14101d] px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_42px_rgba(29,18,45,0.12)] transition hover:-translate-y-0.5 hover:bg-[#2b1a43]"
                       >
                         {format.action}
                       </Link>
@@ -294,6 +336,72 @@ export function HomeUniverse() {
       </section>
 
       {activeInquiry && <InquiryModal inquiry={activeInquiry} onClose={() => setActiveInquiry(null)} />}
+    </div>
+  );
+}
+
+function PriceBadges({ prices, visual }: { prices: FormatCard["prices"]; visual: FormatCard["visual"] }) {
+  return (
+    <div className="mt-4 flex max-w-full flex-wrap gap-2">
+      {prices.map((price) => (
+        <span
+          key={`${price.label ?? "price"}-${price.value}`}
+          className={`inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold shadow-[0_12px_34px_rgba(29,18,45,0.08)] backdrop-blur-md ${
+            visual === "session"
+              ? "border-white/14 bg-white/10 text-white"
+              : "border-white/70 bg-white/60 text-[#241934]"
+          }`}
+        >
+          {price.label && (
+            <span className={visual === "session" ? "text-white/55" : "text-[#7a62b7]"}>
+              {price.label}
+            </span>
+          )}
+          <span className="whitespace-nowrap">{price.value}</span>
+          {price.note && (
+            <span className={visual === "session" ? "text-white/50" : "text-[#74677f]"}>
+              {price.note}
+            </span>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function FormatVisual({ visual }: { visual: FormatCard["visual"] }) {
+  if (visual === "kids") {
+    return (
+      <div className="relative mx-auto h-36 w-36 shrink-0 transition duration-500 group-hover:rotate-2 group-hover:scale-105">
+        <div className="absolute inset-3 rounded-[2rem] bg-[radial-gradient(circle_at_35%_24%,rgba(255,255,255,.95),transparent_2.6rem),linear-gradient(135deg,#fff5bd,#f7a8d9_54%,#8ce9c3)] shadow-[0_20px_60px_rgba(214,64,159,0.22)]" />
+        <span className="kids-spark absolute left-2 top-8 grid h-9 w-9 place-items-center rounded-full border border-white/60 bg-white/65 text-lg shadow-[0_10px_28px_rgba(214,64,159,0.12)] backdrop-blur">✦</span>
+        <span className="kids-float absolute right-1 top-1 grid h-12 w-12 place-items-center rounded-2xl border border-white/70 bg-white/70 text-xl shadow-[0_12px_36px_rgba(122,98,183,0.16)] backdrop-blur">✨</span>
+        <span className="kids-drift absolute bottom-4 left-7 grid h-14 w-14 place-items-center rounded-[1.25rem] border border-white/70 bg-white/65 text-2xl shadow-[0_12px_36px_rgba(51,199,88,0.14)] backdrop-blur">🎬</span>
+      </div>
+    );
+  }
+
+  if (visual === "session") {
+    return (
+      <div className="relative mx-auto h-40 w-36 shrink-0 transition duration-500 group-hover:-rotate-2 group-hover:scale-105">
+        <div className="absolute inset-x-3 bottom-0 top-4 rounded-[1.6rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),radial-gradient(circle_at_50%_28%,rgba(199,184,255,.48),transparent_3.5rem)] shadow-[0_24px_70px_rgba(0,0,0,0.28)] backdrop-blur" />
+        <div className="absolute left-1/2 top-10 h-16 w-12 -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#f4eefc,#6e5c8d_65%,#171120)] opacity-90 shadow-[0_0_34px_rgba(199,184,255,0.34)]" />
+        <div className="absolute bottom-8 left-1/2 h-12 w-24 -translate-x-1/2 rounded-t-full bg-[linear-gradient(180deg,#352742,#100b18)]" />
+        <span className="absolute right-0 top-2 h-10 w-10 rounded-full border border-white/15 bg-white/10 shadow-[0_0_28px_rgba(199,184,255,.26)] backdrop-blur" />
+        <span className="absolute bottom-4 left-2 h-px w-28 rotate-[-18deg] bg-white/30" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative mx-auto h-[9.5rem] w-36 shrink-0 transition duration-500 group-hover:rotate-2 group-hover:scale-105">
+      <div className="absolute inset-2 rounded-[1.65rem] border border-white/70 bg-white/55 shadow-[0_20px_58px_rgba(83,57,150,0.14)] backdrop-blur-xl" />
+      <div className="absolute left-0 top-8 h-20 w-28 -rotate-6 rounded-[1.1rem] bg-[linear-gradient(135deg,#171120,#6f5aa8_56%,#d9f3ff)] shadow-[0_16px_45px_rgba(83,57,150,0.22)]">
+        <div className="m-2 aspect-video rounded-lg border border-white/20 bg-white/12" />
+      </div>
+      <span className="absolute right-4 top-1 grid h-12 w-12 place-items-center rounded-2xl border border-white/70 bg-white/70 text-xl shadow-[0_14px_36px_rgba(83,57,150,0.15)] backdrop-blur">🧠</span>
+      <span className="kids-spark absolute bottom-8 right-0 grid h-11 w-11 place-items-center rounded-full border border-white/70 bg-white/70 text-lg shadow-[0_14px_36px_rgba(83,57,150,0.15)] backdrop-blur">✨</span>
+      <span className="absolute bottom-0 left-8 grid h-10 w-10 place-items-center rounded-2xl border border-white/70 bg-white/65 text-lg shadow-[0_14px_36px_rgba(83,57,150,0.12)] backdrop-blur">🌌</span>
     </div>
   );
 }
