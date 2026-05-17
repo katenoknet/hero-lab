@@ -17,6 +17,10 @@ type KidsSignupPayload = {
 
 const requiredTelegramEnv = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"] as const;
 
+function cleanEnvValue(value: string | undefined, key: string) {
+  return value?.trim().replace(/^["']|["']$/g, "").replace(new RegExp(`^${key}\\s*=\\s*`), "");
+}
+
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -56,7 +60,9 @@ function createTelegramMessage(data: KidsSignupPayload) {
 
 export async function POST(request: Request) {
   const data = (await request.json()) as KidsSignupPayload;
-  const missingEnv = requiredTelegramEnv.filter((key) => !process.env[key]);
+  const telegramBotToken = cleanEnvValue(process.env.TELEGRAM_BOT_TOKEN, "TELEGRAM_BOT_TOKEN");
+  const telegramChatId = cleanEnvValue(process.env.TELEGRAM_CHAT_ID, "TELEGRAM_CHAT_ID");
+  const missingEnv = requiredTelegramEnv.filter((key) => !cleanEnvValue(process.env[key], key));
 
   if (missingEnv.length > 0) {
     console.warn("Kids signup was not sent. Telegram is not configured.", {
@@ -73,13 +79,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  const response = await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      chat_id: process.env.TELEGRAM_CHAT_ID,
+      chat_id: telegramChatId,
       text: createTelegramMessage(data),
       parse_mode: "HTML",
       disable_web_page_preview: true
