@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+  <title id="title">Карта героя — Новый мир</title>
+  <desc id="desc">Герой создает сияющее пространство нового мира.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="30%" r="76%"><stop offset="0%" stop-color="#f0fff7"/><stop offset="38%" stop-color="#8c74ed"/><stop offset="100%" stop-color="#07050d"/></radialGradient>
+    <linearGradient id="world" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="52%" stop-color="#f8a4d8"/><stop offset="100%" stop-color="#a7e7cf"/></linearGradient>
+  </defs>
+  <rect width="720" height="960" rx="64" fill="#07050d"/>
+  <rect x="28" y="28" width="664" height="904" rx="48" fill="url(#glow)" opacity=".88"/>
+  <rect x="234" y="224" width="252" height="252" rx="70" fill="url(#world)" opacity=".82"/>
+  <path d="M288 654c18-120 54-182 84-182s66 62 84 182z" fill="#10091a"/>
+  <circle cx="372" cy="426" r="44" fill="#211330"/>
+  <path d="M154 694c132-86 280-86 412 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
+  <path d="M540 154l13 50 50 13-50 13-13 50-13-50-50-13 50-13z" fill="#fff" opacity=".8"/>
+  <g fill="#fff" opacity=".64"><circle cx="136" cy="284" r="2"/><circle cx="584" cy="314" r="3"/><circle cx="168" cy="588" r="2"/><circle cx="562" cy="640" r="2"/></g>
+  <rect x="76" y="76" width="568" height="808" rx="38" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <text x="360" y="842" fill="#fff" fill-opacity=".84" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700">НОВЫЙ МИР</text>
+</svg>

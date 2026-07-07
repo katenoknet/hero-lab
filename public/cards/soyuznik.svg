@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+  <title id="title">Карта героя — Союзник</title>
+  <desc id="desc">Два силуэта под одним мягким светом поддержки.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="28%" r="72%"><stop offset="0%" stop-color="#fff1ff"/><stop offset="46%" stop-color="#7967dd"/><stop offset="100%" stop-color="#080510"/></radialGradient>
+  </defs>
+  <rect width="720" height="960" rx="64" fill="#07050d"/>
+  <rect x="28" y="28" width="664" height="904" rx="48" fill="url(#glow)" opacity=".88"/>
+  <circle cx="360" cy="260" r="86" fill="#fff" opacity=".18"/>
+  <path d="M272 646c14-112 48-168 76-168s62 56 76 168z" fill="#100a18"/>
+  <circle cx="348" cy="430" r="38" fill="#211330"/>
+  <path d="M392 652c14-98 44-148 70-148s56 50 70 148z" fill="#171020" opacity=".78"/>
+  <circle cx="462" cy="462" r="32" fill="#26183a" opacity=".84"/>
+  <path d="M184 584c80-118 260-138 352-16" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="4"/>
+  <path d="M360 112l14 54 54 14-54 14-14 54-14-54-54-14 54-14z" fill="#fff" opacity=".76"/>
+  <g fill="#fff" opacity=".64"><circle cx="142" cy="284" r="2"/><circle cx="584" cy="298" r="3"/><circle cx="168" cy="690" r="3"/><circle cx="544" cy="694" r="2"/></g>
+  <rect x="76" y="76" width="568" height="808" rx="38" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <text x="360" y="842" fill="#fff" fill-opacity=".84" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700">СОЮЗНИК</text>
+</svg>

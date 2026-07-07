@@ -6,6 +6,7 @@ import { useState } from "react";
 const navItems = [
   { href: "/", label: "Главная" },
   { href: "/kids", label: "Kids" },
+  { href: "/hero-card", label: "Карта" },
   { href: "/hero-path", label: "Путь героя" },
   { href: "/pricing", label: "Прайс" }
 ];

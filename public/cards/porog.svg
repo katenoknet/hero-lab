@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+  <title id="title">Карта героя — Порог</title>
+  <desc id="desc">Космическая дверь с героем на границе света.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="72%"><stop offset="0%" stop-color="#efe8ff"/><stop offset="38%" stop-color="#7a62d8"/><stop offset="100%" stop-color="#080612"/></radialGradient>
+    <linearGradient id="door" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#261a3b"/><stop offset="100%" stop-color="#0c0714"/></linearGradient>
+  </defs>
+  <rect width="720" height="960" rx="64" fill="#07050d"/>
+  <rect x="28" y="28" width="664" height="904" rx="48" fill="url(#glow)" opacity=".86"/>
+  <rect x="218" y="190" width="284" height="540" rx="142" fill="url(#door)" stroke="#fff" stroke-opacity=".3" stroke-width="4"/>
+  <rect x="268" y="252" width="184" height="360" rx="92" fill="#ffffff" opacity=".08"/>
+  <path d="M360 420c38 0 72 44 88 174H272c16-130 50-174 88-174z" fill="#10091a"/>
+  <circle cx="360" cy="376" r="42" fill="#1c102b"/>
+  <path d="M360 98l13 52 52 13-52 13-13 52-13-52-52-13 52-13z" fill="#fff" opacity=".78"/>
+  <path d="M116 736h488" stroke="#fff" stroke-opacity=".26" stroke-width="3"/>
+  <g fill="#fff" opacity=".64"><circle cx="154" cy="220" r="2"/><circle cx="576" cy="272" r="3"/><circle cx="174" cy="574" r="3"/><circle cx="542" cy="674" r="2"/></g>
+  <rect x="76" y="76" width="568" height="808" rx="38" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <text x="360" y="842" fill="#fff" fill-opacity=".84" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700">ПОРОГ</text>
+</svg>

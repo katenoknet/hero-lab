@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+  <title id="title">Карта героя — Тень</title>
+  <desc id="desc">Силуэт героя встречает свою скрытую отраженную форму.</desc>
+  <defs>
+    <radialGradient id="glow" cx="42%" cy="28%" r="76%"><stop offset="0%" stop-color="#d8ccff"/><stop offset="42%" stop-color="#4b397f"/><stop offset="100%" stop-color="#05030a"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="720" height="960" rx="64" fill="#07050d"/>
+  <rect x="28" y="28" width="664" height="904" rx="48" fill="url(#glow)"/>
+  <ellipse cx="430" cy="444" rx="124" ry="196" fill="#0b0611" opacity=".82" filter="url(#soft)"/>
+  <path d="M296 634c18-132 58-202 88-202s70 70 88 202z" fill="#110a1a"/>
+  <circle cx="384" cy="382" r="46" fill="#211330"/>
+  <path d="M242 650c-34-82-22-202 52-278" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="3"/>
+  <path d="M500 254c42 72 54 168 28 254" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+  <path d="M360 112l12 46 46 12-46 12-12 46-12-46-46-12 46-12z" fill="#fff" opacity=".72"/>
+  <g fill="#fff" opacity=".62"><circle cx="128" cy="302" r="2"/><circle cx="566" cy="226" r="2"/><circle cx="602" cy="594" r="3"/><circle cx="190" cy="690" r="2"/></g>
+  <rect x="76" y="76" width="568" height="808" rx="38" fill="none" stroke="#fff" stroke-opacity=".2"/>
+  <text x="360" y="842" fill="#fff" fill-opacity=".84" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700">ТЕНЬ</text>
+</svg>

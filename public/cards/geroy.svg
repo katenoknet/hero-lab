@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+  <title id="title">Карта героя — Герой</title>
+  <desc id="desc">Силуэт героя собирается из световых линий в новом образе.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="24%" r="78%"><stop offset="0%" stop-color="#fff6ff"/><stop offset="44%" stop-color="#6f55d8"/><stop offset="100%" stop-color="#080510"/></radialGradient>
+  </defs>
+  <rect width="720" height="960" rx="64" fill="#07050d"/>
+  <rect x="28" y="28" width="664" height="904" rx="48" fill="url(#glow)" opacity=".88"/>
+  <path d="M250 650c20-140 72-218 110-218s90 78 110 218z" fill="#10091a"/>
+  <circle cx="360" cy="372" r="52" fill="#211330"/>
+  <path d="M228 620l132-172 132 172" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4"/>
+  <path d="M360 112l18 70 70 18-70 18-18 70-18-70-70-18 70-18z" fill="#fff" opacity=".84"/>
+  <path d="M164 724c116-88 276-104 392 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
+  <g fill="#fff" opacity=".64"><circle cx="132" cy="288" r="2"/><circle cx="586" cy="304" r="3"/><circle cx="180" cy="588" r="2"/><circle cx="560" cy="642" r="2"/></g>
+  <rect x="76" y="76" width="568" height="808" rx="38" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <text x="360" y="842" fill="#fff" fill-opacity=".84" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700">ГЕРОЙ</text>
+</svg>

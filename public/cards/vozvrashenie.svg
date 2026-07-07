@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+  <title id="title">Карта героя — Возвращение</title>
+  <desc id="desc">Герой возвращается по световой дуге с опытом, превращенным в смысл.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="30%" r="76%"><stop offset="0%" stop-color="#fff3ff"/><stop offset="42%" stop-color="#7458d9"/><stop offset="100%" stop-color="#06040c"/></radialGradient>
+  </defs>
+  <rect width="720" height="960" rx="64" fill="#07050d"/>
+  <rect x="28" y="28" width="664" height="904" rx="48" fill="url(#glow)" opacity=".88"/>
+  <path d="M250 634c18-128 58-194 90-194s72 66 90 194z" fill="#10091a"/>
+  <circle cx="340" cy="392" r="46" fill="#211330"/>
+  <path d="M176 556c54-182 258-252 390-112" fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="5" stroke-linecap="round"/>
+  <path d="M548 396l42 64-76-8z" fill="#fff" opacity=".48"/>
+  <path d="M360 126l14 54 54 14-54 14-14 54-14-54-54-14 54-14z" fill="#fff" opacity=".76"/>
+  <path d="M152 724c112-76 304-76 416 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
+  <g fill="#fff" opacity=".64"><circle cx="136" cy="288" r="2"/><circle cx="584" cy="308" r="3"/><circle cx="180" cy="636" r="2"/><circle cx="548" cy="666" r="2"/></g>
+  <rect x="76" y="76" width="568" height="808" rx="38" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <text x="360" y="842" fill="#fff" fill-opacity=".84" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700">ВОЗВРАЩЕНИЕ</text>
+</svg>

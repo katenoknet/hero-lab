@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+  <title id="title">Карта героя — Голос</title>
+  <desc id="desc">Силуэт героя и световые волны проявленного голоса.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="30%" r="76%"><stop offset="0%" stop-color="#f4ebff"/><stop offset="42%" stop-color="#7d63e8"/><stop offset="100%" stop-color="#07040d"/></radialGradient>
+  </defs>
+  <rect width="720" height="960" rx="64" fill="#07050d"/>
+  <rect x="28" y="28" width="664" height="904" rx="48" fill="url(#glow)" opacity=".86"/>
+  <path d="M280 642c18-126 58-194 88-194s70 68 88 194z" fill="#10091a"/>
+  <circle cx="368" cy="398" r="46" fill="#211330"/>
+  <path d="M456 368c52 32 82 78 90 138" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="6" stroke-linecap="round"/>
+  <path d="M500 302c84 52 130 126 140 224" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M360 108l12 46 46 12-46 12-12 46-12-46-46-12 46-12z" fill="#fff" opacity=".78"/>
+  <g fill="#fff" opacity=".64"><circle cx="142" cy="276" r="2"/><circle cx="574" cy="250" r="2"/><circle cx="178" cy="622" r="3"/><circle cx="598" cy="674" r="2"/></g>
+  <rect x="76" y="76" width="568" height="808" rx="38" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <text x="360" y="842" fill="#fff" fill-opacity=".84" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700">ГОЛОС</text>
+</svg>
