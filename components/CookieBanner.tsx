@@ -1,22 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const COOKIE_KEY = "hero_lab_cookie_consent";
+const COOKIE_CONSENT_EVENT = "hero-lab-cookie-consent";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(COOKIE_CONSENT_EVENT, callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(COOKIE_CONSENT_EVENT, callback);
+  };
+}
+
+function getCookieConsentSnapshot() {
+  return localStorage.getItem(COOKIE_KEY) === "accepted";
+}
+
+function getServerCookieConsentSnapshot() {
+  return true;
+}
 
 export function CookieBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setVisible(localStorage.getItem(COOKIE_KEY) !== "accepted");
-  }, []);
+  const accepted = useSyncExternalStore(
+    subscribe,
+    getCookieConsentSnapshot,
+    getServerCookieConsentSnapshot
+  );
 
   function acceptCookies() {
     localStorage.setItem(COOKIE_KEY, "accepted");
-    setVisible(false);
+    window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   }
 
-  if (!visible) {
+  if (accepted) {
     return null;
   }
 

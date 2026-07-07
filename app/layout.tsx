@@ -5,9 +5,60 @@ import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 
 export const metadata: Metadata = {
-  title: "HERO LAB — творческая AI-лаборатория",
+  metadataBase: new URL("https://www.herolab.studio"),
+  title: {
+    default: "HERO LAB — творческая AI-лаборатория",
+    template: "%s | HERO LAB"
+  },
   description:
-    "HERO LAB помогает детям, взрослым и командам создавать визуальные истории, бренды и проекты с помощью AI."
+    "HERO LAB помогает детям, взрослым и командам создавать визуальные истории, бренды и проекты с помощью AI.",
+  keywords: [
+    "HERO LAB",
+    "AI studio",
+    "AI storytelling",
+    "AI видео",
+    "детская AI лаборатория",
+    "визуальные истории"
+  ],
+  robots: {
+    index: true,
+    follow: true
+  },
+  alternates: {
+    canonical: "https://www.herolab.studio"
+  },
+  verification: {
+    yandex: "69eef43dc1bac26c"
+  },
+  openGraph: {
+    title: "HERO LAB — творческая AI-лаборатория",
+    description:
+      "HERO LAB помогает детям, взрослым и командам создавать визуальные истории, бренды и проекты с помощью AI.",
+    url: "https://www.herolab.studio",
+    siteName: "HERO LAB",
+    locale: "ru_RU",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-lab-main.jpg",
+        width: 1200,
+        height: 800,
+        alt: "Кинематографичный AI-мир HERO LAB"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HERO LAB — творческая AI-лаборатория",
+    description:
+      "HERO LAB помогает детям, взрослым и командам создавать визуальные истории, бренды и проекты с помощью AI.",
+    images: ["/images/hero-lab-main.jpg"]
+  },
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg"
+  }
 };
 
 export default function RootLayout({

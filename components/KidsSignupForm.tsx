@@ -63,6 +63,21 @@ export function KidsSignupForm() {
           className="w-full rounded-2xl border border-[#d9cde4] bg-white px-4 py-3 text-base outline-none transition focus:border-[#7a62b7]"
         />
       </label>
+      <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-[#62556f]">
+        <input
+          type="checkbox"
+          name="privacyAccepted"
+          required
+          className="mt-1 h-4 w-4 rounded border-[#d9cde4] text-[#7a62b7]"
+        />
+        <span>
+          Я согласен(на) на обработку персональных данных и принимаю{" "}
+          <a href="/privacy" className="font-semibold text-[#1d122d] underline underline-offset-4">
+            Политику конфиденциальности
+          </a>
+          .
+        </span>
+      </label>
       <button
         type="submit"
         disabled={status === "loading"}

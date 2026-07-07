@@ -40,6 +40,9 @@ export function Footer() {
               <Link className="block transition hover:text-white" href="/kids">
                 Kids
               </Link>
+              <Link className="block transition hover:text-white" href="/pricing">
+                Прайс
+              </Link>
               <Link className="block transition hover:text-white" href="/#projects">
                 Проекты
               </Link>
@@ -72,7 +75,7 @@ export function Footer() {
               <br />
               10:00–20:00 МСК
             </p>
-            <a className="mt-4 inline-flex text-sm font-semibold text-white transition hover:text-[#b9a7ff]" href="https://t.me/HeroLabbot" target="_blank" rel="noreferrer">
+            <a className="mt-4 inline-flex text-sm font-semibold text-white transition hover:text-[#b9a7ff]" href="https://t.me/HeroLab_studio/64" target="_blank" rel="noreferrer">
               Написать в службу заботы
             </a>
           </div>
