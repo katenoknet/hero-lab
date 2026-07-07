@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const formatOptions = ["Open Day", "Intensive", "Guest Day"];
 
@@ -26,6 +27,10 @@ export function KidsSignupForm() {
     if (response.ok) {
       form.reset();
       setStatus("success");
+      trackEvent("form_submit", {
+        form_name: "kids_signup",
+        format: String(payload.format ?? "")
+      });
       return;
     }
 

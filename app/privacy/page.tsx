@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Политика конфиденциальности",
+  description: "Политика конфиденциальности HERO LAB STUDIO.",
+  alternates: {
+    canonical: "https://www.herolab.studio/privacy"
+  }
+};
+
 const sections = [
   {
     title: "1. Какие данные мы собираем",

@@ -201,6 +201,7 @@ export default function HeroPathPage() {
                   width={1200}
                   height={1600}
                   priority
+                  sizes="(min-width: 1024px) 33vw, 100vw"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
@@ -258,6 +259,13 @@ export default function HeroPathPage() {
                         href={format.paymentHref}
                         target="_blank"
                         rel="noreferrer"
+                        data-track-event="payment_click"
+                        data-track-payload={JSON.stringify({
+                          product: format.title,
+                          price: format.price,
+                          placement: "hero_path_format",
+                          target: format.paymentHref
+                        })}
                         className={`mt-5 inline-flex w-full max-w-xs justify-center rounded-full px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 ${
                           format.featured
                             ? "bg-[#1d122d] text-white shadow-[0_14px_36px_rgba(29,18,45,0.18)] hover:bg-[#2b1a43]"
@@ -286,6 +294,7 @@ export default function HeroPathPage() {
                 alt="Пример персональной Карты Героя с жизненными циклами, эмоциями и ресурсами"
                 width={2400}
                 height={1350}
+                sizes="(min-width: 1024px) 68vw, 100vw"
                 className="h-auto w-full rounded-[1.35rem]"
               />
             </div>

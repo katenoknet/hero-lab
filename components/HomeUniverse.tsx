@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 type Inquiry = {
   title: string;
@@ -138,6 +139,13 @@ export function HomeUniverse() {
             </p>
             <a
               href="#manifest"
+              onClick={() =>
+                trackEvent("cta_click", {
+                  cta: "Начать путь",
+                  placement: "home_hero",
+                  target: "#manifest"
+                })
+              }
               className="mt-9 inline-flex rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#14101d] shadow-[0_18px_60px_rgba(185,167,255,0.22)] transition hover:-translate-y-0.5 hover:bg-[#f4f1ff]"
             >
               Начать путь
@@ -152,6 +160,7 @@ export function HomeUniverse() {
               width={1200}
               height={800}
               priority
+              sizes="(min-width: 1024px) 52vw, 100vw"
               className="animate-hero-float relative aspect-[16/10] w-full rounded-[2.5rem] object-cover shadow-[0_42px_120px_rgba(0,0,0,0.42)]"
             />
           </div>
@@ -201,6 +210,7 @@ export function HomeUniverse() {
                   alt={frame.alt}
                   width={1280}
                   height={853}
+                  sizes="(min-width: 1024px) 42vw, 88vw"
                   className="aspect-video w-full rounded-[1.3rem] object-cover"
                 />
                 <p className="mt-1 text-xl font-semibold">{frame.label}</p>
@@ -265,6 +275,14 @@ export function HomeUniverse() {
                     {format.secondaryAction && format.secondaryHref && (
                       <Link
                         href={format.secondaryHref}
+                        onClick={() =>
+                          trackEvent("cta_click", {
+                            cta: format.secondaryAction,
+                            placement: "home_formats",
+                            target: format.secondaryHref,
+                            product: format.title
+                          })
+                        }
                         className="shrink-0 rounded-full border border-white/18 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/82 shadow-[0_14px_42px_rgba(29,18,45,0.12)] transition hover:-translate-y-0.5 hover:bg-white/12"
                       >
                         {format.secondaryAction}
@@ -275,6 +293,14 @@ export function HomeUniverse() {
                         href={format.href}
                         target={format.href.startsWith("http") ? "_blank" : undefined}
                         rel={format.href.startsWith("http") ? "noreferrer" : undefined}
+                        onClick={() =>
+                          trackEvent("cta_click", {
+                            cta: format.action,
+                            placement: "home_formats",
+                            target: format.href,
+                            product: format.title
+                          })
+                        }
                         className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold shadow-[0_14px_42px_rgba(29,18,45,0.12)] transition hover:-translate-y-0.5 ${
                           format.visual === "session"
                             ? "bg-white text-[#14101d] hover:bg-[#f4f1ff]"
@@ -286,7 +312,16 @@ export function HomeUniverse() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => format.inquiry && setActiveInquiry(format.inquiry)}
+                        onClick={() => {
+                          if (format.inquiry) {
+                            trackEvent("cta_click", {
+                              cta: format.action,
+                              placement: "home_formats",
+                              product: format.title
+                            });
+                            setActiveInquiry(format.inquiry);
+                          }
+                        }}
                         className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold shadow-[0_14px_42px_rgba(29,18,45,0.12)] transition hover:-translate-y-0.5 ${
                           format.visual === "session"
                             ? "bg-white text-[#14101d] hover:bg-[#f4f1ff]"
@@ -314,6 +349,7 @@ export function HomeUniverse() {
                 alt="Кристина Коробкова, founder и creative director HERO LAB"
                 width={590}
                 height={886}
+                sizes="(min-width: 1024px) 42vw, 100vw"
                 className="aspect-[4/5] w-full object-cover object-top"
               />
             </div>
@@ -406,6 +442,7 @@ export function HomeUniverse() {
                 alt="До и после: авторский AI-фильм раскрывает историю героя"
                 width={1536}
                 height={1024}
+                sizes="(min-width: 1024px) 48vw, 100vw"
                 className="h-full min-h-[430px] w-full rounded-[2rem] object-cover"
               />
             </div>
@@ -527,6 +564,11 @@ function InquiryModal({ inquiry, onClose }: { inquiry: Inquiry; onClose: () => v
     if (response.ok) {
       form.reset();
       setStatus("success");
+      trackEvent("form_submit", {
+        form_name: "inquiry",
+        inquiry_type: inquiry.inquiryType,
+        product: inquiry.title
+      });
       return;
     }
 

@@ -3,6 +3,7 @@ import "./globals.css";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
+import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.herolab.studio"),
@@ -23,9 +24,6 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true
-  },
-  alternates: {
-    canonical: "https://www.herolab.studio"
   },
   verification: {
     yandex: "69eef43dc1bac26c"
@@ -73,6 +71,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <CookieBanner />
+        <AnalyticsEvents />
       </body>
     </html>
   );

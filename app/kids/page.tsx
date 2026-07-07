@@ -5,7 +5,28 @@ import { KidsSignupForm } from "@/components/KidsSignupForm";
 export const metadata: Metadata = {
   title: "HERO LAB KIDS — AI-лаборатория для детей 10–13 лет",
   description:
-    "7-дневный AI-интенсив HERO LAB KIDS для детей 10–13 лет: герой, сценарий, съемка, актерское мастерство, английский и свой мини-фильм."
+    "7-дневный AI-интенсив HERO LAB KIDS для детей 10–13 лет: герой, сценарий, съемка, актерское мастерство, английский и свой мини-фильм.",
+  alternates: {
+    canonical: "https://www.herolab.studio/kids"
+  },
+  openGraph: {
+    title: "HERO LAB KIDS — AI-лаборатория для детей 10–13 лет",
+    description:
+      "Съемка, актерское мастерство, AI и английский через творчество. Ребенок создает героя и свой мини-фильм.",
+    url: "https://www.herolab.studio/kids",
+    images: [
+      {
+        url: "/images/kids-hero-emotions.jpg",
+        width: 1400,
+        height: 933,
+        alt: "Дети создают эмоциональные AI-истории в HERO LAB KIDS"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/images/kids-hero-emotions.jpg"]
+  }
 };
 
 const schedule = [
@@ -127,6 +148,7 @@ function VisualPlaceholder({
           alt={label}
           width={1280}
           height={853}
+          sizes="(min-width: 768px) 33vw, 100vw"
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
@@ -162,12 +184,24 @@ export default function KidsPage() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#signup"
+              data-track-event="cta_click"
+              data-track-payload={JSON.stringify({
+                cta: "Записать ребенка",
+                placement: "kids_hero",
+                target: "#signup"
+              })}
               className="rounded-full bg-[#1d122d] px-7 py-3 text-center text-sm font-semibold text-white shadow-[0_14px_36px_rgba(29,18,45,0.18)] transition hover:-translate-y-0.5 hover:bg-[#2b1a43]"
             >
               Записать ребенка
             </a>
             <a
               href="mailto:hello@herolab.studio"
+              data-track-event="cta_click"
+              data-track-payload={JSON.stringify({
+                cta: "Задать вопрос",
+                placement: "kids_hero",
+                target: "mailto:hello@herolab.studio"
+              })}
               className="rounded-full border border-[#cfc3df] px-7 py-3 text-center text-sm font-semibold text-[#1d122d] transition hover:-translate-y-0.5 hover:border-[#7a62b7]"
             >
               Задать вопрос
@@ -186,6 +220,7 @@ export default function KidsPage() {
               width={1200}
               height={800}
               priority
+              sizes="(min-width: 1024px) 52vw, 100vw"
               className="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
             />
           </div>
@@ -368,9 +403,10 @@ export default function KidsPage() {
                       ? "/images/manifest-hero.jpg"
                       : "/images/manifest-film.jpg"
                 }
-                alt={item.title}
+                alt={`HERO LAB KIDS — ${item.title.toLowerCase()}`}
                 width={1280}
                 height={853}
+                sizes="(min-width: 768px) 33vw, 100vw"
                 className="aspect-video w-full rounded-[1.25rem] object-cover"
               />
               <p className="mt-5 text-sm font-semibold uppercase text-[#c9b9e6]">{item.label}</p>

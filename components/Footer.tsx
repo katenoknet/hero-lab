@@ -55,7 +55,17 @@ export function Footer() {
               <Link className="block transition hover:text-white" href="/privacy">
                 Политика конфиденциальности
               </Link>
-              <a className="flex items-center gap-2 transition hover:text-white" href="https://t.me/HeroLab_studio" target="_blank" rel="noreferrer">
+              <a
+                className="flex items-center gap-2 transition hover:text-white"
+                href="https://t.me/HeroLab_studio"
+                target="_blank"
+                rel="noreferrer"
+                data-track-event="telegram_click"
+                data-track-payload={JSON.stringify({
+                  placement: "footer_links",
+                  target: "https://t.me/HeroLab_studio"
+                })}
+              >
                 <TelegramIcon />
                 Telegram
               </a>
@@ -75,7 +85,17 @@ export function Footer() {
               <br />
               10:00–20:00 МСК
             </p>
-            <a className="mt-4 inline-flex text-sm font-semibold text-white transition hover:text-[#b9a7ff]" href="https://t.me/HeroLab_studio/64" target="_blank" rel="noreferrer">
+            <a
+              className="mt-4 inline-flex text-sm font-semibold text-white transition hover:text-[#b9a7ff]"
+              href="https://t.me/HeroLab_studio/64"
+              target="_blank"
+              rel="noreferrer"
+              data-track-event="telegram_click"
+              data-track-payload={JSON.stringify({
+                placement: "footer_support",
+                target: "https://t.me/HeroLab_studio/64"
+              })}
+            >
               Написать в службу заботы
             </a>
           </div>
