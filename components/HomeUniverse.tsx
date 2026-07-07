@@ -594,6 +594,8 @@ function InquiryModal({ inquiry, onClose }: { inquiry: Inquiry; onClose: () => v
         </div>
 
         <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+          <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           <ModalField label="Имя" name="name" required />
           <ModalField label="Telegram" name="telegram" required />
           <label className="block space-y-2">

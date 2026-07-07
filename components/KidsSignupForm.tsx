@@ -39,6 +39,8 @@ export function KidsSignupForm() {
 
   return (
     <form onSubmit={handleSubmit} className="text-[#1d122d]">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Имя родителя" name="parentName" required />
         <Field label="Телефон" name="phone" type="tel" required />
