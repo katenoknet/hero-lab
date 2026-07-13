@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { KidsSignupForm } from "@/components/KidsSignupForm";
+import { RevealSection } from "@/components/RevealSection";
 
 export const metadata: Metadata = {
   title: "HERO LAB KIDS — AI-лаборатория для детей 10–13 лет",
@@ -28,14 +29,6 @@ export const metadata: Metadata = {
     images: ["/images/kids-hero-emotions.jpg"]
   }
 };
-
-const schedule = [
-  { city: "Хадыженск", date: "7 июня", time: "11:00–13:00", label: "Открытый день", note: "вход свободный" },
-  { city: "Хадыженск", date: "8–13 июня", time: "10:00–12:00", label: "МК", note: "интенсив" },
-  { city: "Краснодар", date: "16 июня", time: "скоро детали" },
-  { city: "Санкт-Петербург", date: "20 июня", time: "скоро детали" },
-  { city: "Москва", date: "21 июня", time: "скоро детали" }
-];
 
 const results = [
   {
@@ -101,24 +94,6 @@ const processItems = [
   { label: "трейлер", title: "Процесс" },
   { label: "работа", title: "Пример работы 01" },
   { label: "работа", title: "Пример работы 02" }
-];
-
-const formats = [
-  {
-    title: "Open Day",
-    time: "7 июня • 10:00–12:00",
-    price: "Бесплатно по регистрации"
-  },
-  {
-    title: "Intensive",
-    time: "9–13 июня • 10:00–12:00",
-    price: "10 000 ₽ за всю программу"
-  },
-  {
-    title: "Guest Day",
-    time: "Разовое участие",
-    price: "3 000 ₽ за день"
-  }
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -213,7 +188,7 @@ export default function KidsPage() {
         </div>
 
         <div>
-          <div className="overflow-hidden rounded-[2rem] bg-[#1d122d] p-2 shadow-lift">
+          <div className="overflow-hidden rounded-[2rem] shadow-[0_18px_58px_rgba(29,18,45,0.08)]">
             <Image
               src="/images/kids-hero-emotions.jpg"
               alt="Кинематографичный постер HERO LAB KIDS: ребенок создает героя и мир для мини-мультфильма"
@@ -221,23 +196,9 @@ export default function KidsPage() {
               height={800}
               priority
               sizes="(min-width: 1024px) 52vw, 100vw"
-              className="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
+              className="aspect-[4/3] w-full object-cover"
             />
           </div>
-        </div>
-      </section>
-
-      <section className="border-y border-[#eeeaf7] bg-[#fbfaff] py-8">
-        <div className="section-shell grid gap-4 md:grid-cols-5">
-          {schedule.map((item) => (
-            <article key={`${item.city}-${item.date}`} className="rounded-[1.25rem] bg-white p-5 shadow-[0_12px_38px_rgba(29,18,45,0.06)]">
-              <p className="text-sm font-semibold uppercase text-[#7a62b7]">{item.city}</p>
-              <h2 className="mt-3 text-2xl font-semibold">{item.date}</h2>
-              <p className="mt-2 text-sm font-semibold text-[#62556f]">{item.time}</p>
-              {item.label && <p className="mt-4 text-base font-semibold text-[#1d122d]">{item.label}</p>}
-              {item.note && <p className="mt-1 text-sm text-[#74677f]">{item.note}</p>}
-            </article>
-          ))}
         </div>
       </section>
 
@@ -308,7 +269,7 @@ export default function KidsPage() {
 
       <section className="section-shell py-20">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
-          <div>
+          <RevealSection>
             <SectionLabel>родителям спокойно</SectionLabel>
             <h2 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">
               Почему родители выбирают HERO LAB KIDS?
@@ -318,14 +279,18 @@ export default function KidsPage() {
               <span>✨</span>
               <span>✦</span>
             </div>
-          </div>
+          </RevealSection>
           <div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {parentTrust.map((item) => (
-                <div key={item.text} className="rounded-3xl bg-[#f8f7ff] p-6 text-lg font-semibold leading-7">
+              {parentTrust.map((item, index) => (
+                <RevealSection
+                  key={item.text}
+                  delay={120 + index * 80}
+                  className="rounded-3xl bg-[#f8f7ff] p-6 text-lg font-semibold leading-7 transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_42px_rgba(117,103,232,0.10)]"
+                >
                   {item.icon && <p className="text-2xl">{item.icon}</p>}
                   <p className={item.icon ? "mt-3" : ""}>{item.text}</p>
-                </div>
+                </RevealSection>
               ))}
             </div>
           </div>
@@ -369,14 +334,33 @@ export default function KidsPage() {
                 до собственной премьеры.
               </p>
             </div>
-            <blockquote className="mt-8 border-l-2 border-[#7a62b7] pl-5 text-2xl leading-9 text-[#1d122d]">
-              <span aria-hidden="true">“</span>
-              <span aria-hidden="true" className="ml-2">”</span>
-              <p className="mt-3">
-                Для меня важно, чтобы ребенок почувствовал: его воображение — это сила. А AI сегодня — новая кисточка
-                художника, через которую можно проявлять себя, создавать миры и рассказывать собственные истории.
-              </p>
-            </blockquote>
+            <RevealSection
+              as="blockquote"
+              delay={120}
+              className="relative mt-8 overflow-hidden rounded-[1.75rem] border border-[#dcd3f5] bg-[#fbfaff] p-6 text-[#1d122d] shadow-[0_18px_54px_rgba(117,103,232,0.08)] sm:p-8"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-[#7567e8]/10"
+              />
+              <div className="relative">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="rounded-full border border-[#dcd3f5] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#7567e8]">
+                    Мысль наставника
+                  </span>
+                  <span aria-hidden="true" className="text-6xl font-semibold leading-none text-[#7567e8]/18">
+                    “
+                  </span>
+                </div>
+                <p className="mt-5 border-l-2 border-[#7567e8] pl-5 text-xl font-medium leading-8 sm:text-2xl sm:leading-9">
+                  Для меня важно, чтобы ребенок почувствовал: его воображение — это сила. А AI сегодня — новая кисточка
+                  художника, через которую можно проявлять себя, создавать миры и рассказывать собственные истории.
+                </p>
+                <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-[#8b7ba0]">
+                  Кристина Коробкова
+                </p>
+              </div>
+            </RevealSection>
           </div>
         </div>
       </section>
@@ -413,36 +397,6 @@ export default function KidsPage() {
               <h3 className="mt-2 text-2xl font-semibold">{item.title}</h3>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section id="format" className="section-shell py-20">
-        <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
-            <SectionLabel>участие</SectionLabel>
-            <h2 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">
-              Формат участия
-            </h2>
-            <p className="mt-5 text-base leading-7 text-[#74677f]">
-              Количество мест ограничено: 5–8 участников в группе.
-            </p>
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {formats.map((item, index) => (
-              <article
-                key={item.title}
-                className={`rounded-3xl p-6 ${index === 1 ? "bg-[#1d122d] text-white" : "border border-[#e1d6e9] bg-white/60"}`}
-              >
-                <p className={`text-sm font-semibold uppercase ${index === 1 ? "text-[#b9a7ff]" : "text-[#7a62b7]"}`}>
-                  {item.title}
-                </p>
-                <h3 className="mt-8 text-xl font-semibold">{item.time}</h3>
-                <p className={`mt-4 text-base leading-7 ${index === 1 ? "text-white/75" : "text-[#74677f]"}`}>
-                  {item.price}
-                </p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 

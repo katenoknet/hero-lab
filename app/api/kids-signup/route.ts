@@ -12,7 +12,6 @@ type KidsSignupPayload = {
   messenger?: string;
   childName?: string;
   childAge?: string;
-  format?: string;
   comment?: string;
   website?: string;
   company?: string;
@@ -35,14 +34,12 @@ const maxLengths: Record<keyof KidsSignupPayload, number> = {
   messenger: 80,
   childName: 80,
   childAge: 3,
-  format: 40,
   comment: 800,
   website: 120,
   company: 120
 };
 
 const allowedInquiryTypes = new Set(["session", "film"]);
-const allowedFormats = new Set(["Open Day", "Intensive", "Guest Day"]);
 
 function cleanEnvValue(value: string | undefined, key: string) {
   return value?.trim().replace(/^["']|["']$/g, "").replace(new RegExp(`^${key}\\s*=\\s*`), "");
@@ -139,10 +136,6 @@ function validatePayload(data: SanitizedPayload) {
     errors.push("child_age_invalid");
   }
 
-  if (!allowedFormats.has(data.format)) {
-    errors.push("format_invalid");
-  }
-
   return errors;
 }
 
@@ -166,7 +159,6 @@ function createTelegramMessage(data: SanitizedPayload) {
     `Telegram / WhatsApp: ${valueOrDash(data.messenger)}`,
     `Имя ребенка: ${valueOrDash(data.childName)}`,
     `Возраст ребенка: ${valueOrDash(data.childAge)}`,
-    `Формат участия: ${valueOrDash(data.format)}`,
     `Комментарий: ${valueOrDash(data.comment)}`
   ].join("\n");
 }

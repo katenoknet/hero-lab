@@ -1,22 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const navItems = [
   { href: "/", label: "Главная" },
   { href: "/kids", label: "Kids" },
   { href: "/hero-card", label: "Карта" },
-  { href: "/hero-path", label: "Путь героя" },
-  { href: "/pricing", label: "Прайс" }
+  { href: "/hero-path", label: "Путь героя" }
 ];
+
+const priceItem = { href: "/pricing", label: "Прайс" };
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isCompact, setIsCompact] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const updateHeaderState = () => setIsCompact(window.scrollY > 28);
+
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateHeaderState);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-grayline bg-white/90 backdrop-blur-xl">
-      <nav className="section-shell py-3">
+    <header
+      className={`sticky top-0 z-50 border-b border-[rgba(117,104,232,0.14)] bg-white/76 backdrop-blur-xl transition-all duration-300 ${
+        isCompact ? "shadow-[0_8px_28px_rgba(31,24,61,0.06)]" : "shadow-none"
+      }`}
+    >
+      <nav className={`section-shell transition-all duration-300 ${isCompact ? "py-2" : "py-3"}`}>
         <div className="flex min-h-10 items-center justify-between gap-4">
           <Link
             href="/"
@@ -24,7 +41,11 @@ export function Navigation() {
             aria-label="HERO LAB"
             onClick={() => setIsOpen(false)}
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-violet text-sm font-bold text-white shadow-glow">
+            <span
+              className={`grid place-items-center rounded-xl bg-[var(--hl-accent)] text-sm font-bold text-white shadow-glow transition-all duration-300 ${
+                isCompact ? "h-8 w-8" : "h-9 w-9"
+              }`}
+            >
               HL
             </span>
             <span className="leading-none">
@@ -33,21 +54,40 @@ export function Navigation() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-6 md:flex">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-ink transition hover:text-violet"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="hidden items-center gap-3 md:flex">
+            <div className="flex items-center gap-1 rounded-[14px] bg-[#f3f2f6] p-[5px]">
+              {navItems.map((item) => {
+                const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`relative rounded-[10px] px-3 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-[#f0edff] hover:text-[var(--hl-accent)] ${
+                      isActive ? "bg-[#f0edff] text-[var(--hl-accent)] after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:rounded-full after:bg-[var(--hl-accent)]" : "text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <Link
+              href={priceItem.href}
+              className={`rounded-full px-5 py-2.5 text-sm font-bold shadow-[0_8px_22px_rgba(117,104,232,0.16)] transition duration-200 hover:shadow-[0_10px_26px_rgba(117,104,232,0.2)] ${
+                pathname.startsWith(priceItem.href)
+                  ? "bg-[var(--hl-accent)] text-white"
+                  : "bg-[var(--hl-accent)] text-white hover:bg-lilac"
+              }`}
+            >
+              {priceItem.label}
+            </Link>
           </div>
 
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-[#eeeaf7] bg-white text-ink shadow-[0_12px_34px_rgba(29,18,45,0.08)] transition hover:border-[#cfc3df] md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#eeeaf7] bg-white/90 text-ink shadow-[0_12px_34px_rgba(29,18,45,0.08)] transition hover:border-[#cfc3df] hover:bg-[#f8f6ff] hover:text-violet md:hidden"
             aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={isOpen}
             onClick={() => setIsOpen((current) => !current)}
@@ -78,17 +118,33 @@ export function Navigation() {
           } transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
         >
           <div className="overflow-hidden">
-            <div className="mt-3 rounded-[1.5rem] border border-[#eeeaf7] bg-white p-2 shadow-[0_18px_58px_rgba(29,18,45,0.08)]">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="block rounded-[1.1rem] px-4 py-3 text-sm font-semibold text-ink transition hover:bg-[#fbfaff] hover:text-violet"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <div className="mt-3 rounded-[22px] border border-[#e8e6ee] bg-white/92 p-2 shadow-[0_8px_28px_rgba(31,24,61,0.06)] backdrop-blur-xl">
+              <div className="rounded-[14px] bg-[#f3f2f6] p-[5px]">
+                {navItems.map((item) => {
+                  const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`relative block rounded-[10px] px-3 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-[#f0edff] hover:text-[var(--hl-accent)] ${
+                        isActive ? "bg-[#f0edff] text-[var(--hl-accent)] after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:rounded-full after:bg-[var(--hl-accent)]" : "text-ink"
+                      }`}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <Link
+                href={priceItem.href}
+                className="mt-2 block rounded-full bg-[var(--hl-accent)] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_22px_rgba(117,104,232,0.16)] transition duration-200 hover:bg-lilac hover:shadow-[0_10px_26px_rgba(117,104,232,0.2)]"
+                onClick={() => setIsOpen(false)}
+              >
+                {priceItem.label}
+              </Link>
             </div>
           </div>
         </div>

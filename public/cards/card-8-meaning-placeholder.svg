@@ -1,0 +1,43 @@
+<svg width="941" height="1672" viewBox="0 0 941 1672" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Внутренняя сторона карты 8 появится позже</title>
+  <desc id="desc">Декоративная заглушка для внутренней стороны карты 8 HERO LAB.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF4DE"/>
+      <stop offset="42%" stop-color="#C8B2F4"/>
+      <stop offset="100%" stop-color="#4F3A79"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="130" y1="60" x2="810" y2="1600">
+      <stop stop-color="#F7DF9B"/>
+      <stop offset="0.5" stop-color="#B98B4D"/>
+      <stop offset="1" stop-color="#F6D995"/>
+    </linearGradient>
+  </defs>
+  <rect width="941" height="1672" rx="54" fill="url(#glow)"/>
+  <rect x="31" y="31" width="879" height="1610" rx="42" stroke="url(#gold)" stroke-width="8"/>
+  <rect x="54" y="54" width="833" height="1564" rx="32" stroke="url(#gold)" stroke-width="2" opacity="0.72"/>
+  <g opacity="0.24">
+    <circle cx="470.5" cy="520" r="260" stroke="#fff" stroke-width="2"/>
+    <circle cx="470.5" cy="520" r="170" stroke="#fff" stroke-width="2"/>
+    <path d="M470 260 L695 650 H245 L470 260Z" stroke="#fff" stroke-width="2"/>
+    <path d="M245 390 H696 M310 735 H632" stroke="#fff" stroke-width="2"/>
+  </g>
+  <g fill="url(#gold)">
+    <path d="M470.5 92 L493.9 152.6 L558.7 156.1 L508.3 197.1 L524.9 259.9 L470.5 224.5 L416.1 259.9 L432.7 197.1 L382.3 156.1 L447.1 152.6 L470.5 92Z"/>
+    <text x="470.5" y="370" text-anchor="middle" font-family="Georgia, serif" font-size="96">8</text>
+    <text x="470.5" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="58" letter-spacing="8">КАРТА 8</text>
+  </g>
+  <text x="470.5" y="590" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#2F2554">Внутренняя сторона</text>
+  <text x="470.5" y="642" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#2F2554">появится позже</text>
+  <path d="M280 735 H661" stroke="url(#gold)" stroke-width="2"/>
+  <text x="470.5" y="820" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#3B2D63">Пока настоящая расшифровка карты</text>
+  <text x="470.5" y="862" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#3B2D63">ещё не загружена.</text>
+  <text x="470.5" y="946" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#3B2D63">Художественная сторона уже доступна</text>
+  <text x="470.5" y="988" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#3B2D63">в колоде HERO LAB.</text>
+  <g fill="url(#gold)" opacity="0.82">
+    <circle cx="205" cy="1190" r="5"/>
+    <circle cx="736" cy="1190" r="5"/>
+    <path d="M470.5 1168 L481.2 1194.8 L509.9 1196.4 L487.6 1214.6 L494.8 1242.5 L470.5 1226.8 L446.2 1242.5 L453.4 1214.6 L431.1 1196.4 L459.8 1194.8 L470.5 1168Z"/>
+  </g>
+  <text x="470.5" y="1454" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#B98B4D" letter-spacing="10">HL</text>
+</svg>

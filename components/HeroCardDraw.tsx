@@ -14,70 +14,17 @@ type HeroCard = {
   image: string;
 };
 
+const cardBackImage = "/cards/author-back.png";
+
 const heroCards: HeroCard[] = [
   {
-    name: "Зов",
-    archetype: "Тот, кто слышит внутренний импульс",
-    message: "Ты уже чувствуешь, что старая глава подходит к завершению. Новый путь пока не оформлен, но он уже зовет.",
-    question: "Какой внутренний голос ты давно откладываешь на потом?",
-    practice: "Запиши одну идею, которая возвращается к тебе снова и снова.",
-    image: "/cards/zov.svg"
-  },
-  {
-    name: "Порог",
-    archetype: "Тот, кто стоит перед дверью",
-    message: "Перед тобой переход. Страх не означает, что путь неверный. Иногда он просто показывает, что ты подошел близко к важному.",
-    question: "Что ты потеряешь, если останешься на прежнем месте?",
-    practice: "Назови один маленький шаг, который можно сделать уже сегодня.",
-    image: "/cards/porog.svg"
-  },
-  {
-    name: "Тень",
-    archetype: "Тот, кто встречает скрытую часть себя",
-    message: "То, что кажется препятствием, может быть частью твоей силы. Тень не нужно побеждать - ее нужно увидеть.",
-    question: "Какое качество в себе ты чаще всего прячешь?",
-    practice: "Опиши свой страх как персонажа: как он выглядит, что говорит, чего хочет?",
-    image: "/cards/ten.svg"
-  },
-  {
-    name: "Союзник",
-    archetype: "Тот, кто принимает поддержку",
-    message: "Герой не проходит путь в одиночку. Иногда следующий этап начинается с того, что ты позволяешь кому-то быть рядом.",
-    question: "Какая поддержка тебе сейчас действительно нужна?",
-    practice: "Напиши имя человека или образ проводника, который мог бы помочь тебе на этом этапе.",
-    image: "/cards/soyuznik.svg"
-  },
-  {
-    name: "Голос",
-    archetype: "Тот, кто выходит в проявленность",
-    message: "Твоя история просит формы. Не обязательно сразу громкой - но честной, живой, настоящей.",
-    question: "Что ты хочешь сказать миру, но пока сдерживаешь?",
-    practice: "Сформулируй одну фразу, с которой мог бы начаться твой фильм.",
-    image: "/cards/golos.svg"
-  },
-  {
-    name: "Герой",
-    archetype: "Тот, кто собирает новый образ себя",
-    message: "Ты не обязан возвращаться к старой версии. Новый герой рождается не из идеальности, а из честного выбора.",
-    question: "Каким ты становишься в новой главе?",
-    practice: "Опиши своего героя тремя словами.",
-    image: "/cards/geroy.svg"
-  },
-  {
-    name: "Новый мир",
-    archetype: "Тот, кто создает пространство",
-    message: "Твоя задача сейчас - не просто пройти путь, а создать мир, в котором твоя новая версия сможет жить.",
-    question: "Какой мир ты строишь вокруг себя?",
-    practice: "Опиши визуально пространство, где живет твой герой.",
-    image: "/cards/noviy-mir.svg"
-  },
-  {
-    name: "Возвращение",
-    archetype: "Тот, кто превращает опыт в смысл",
-    message: "Ты уже прошел больше, чем думаешь. Теперь важно не забыть путь, а превратить его в историю, которой можно поделиться.",
-    question: "Какой опыт ты готов превратить в силу?",
-    practice: "Запиши один урок, который ты забираешь из прошлого этапа.",
-    image: "/cards/vozvrashenie.svg"
+    name: "Автор",
+    archetype: "Ты - автор своей истории",
+    message:
+      "Каждое твое решение - это новый кадр, каждый выбор - поворот сюжета, каждое действие - шаг к жизни твоей мечты.",
+    question: "Что в твоей жизни приносит тебе радость, и ты готов выбирать это чаще?",
+    practice: "Напиши новый сценарий и сделай первый шаг уже сегодня.",
+    image: "/cards/author-front.png"
   }
 ];
 
@@ -145,12 +92,16 @@ export function HeroCardDraw() {
 
               <div className="relative flex h-full min-h-[420px] w-full flex-col justify-between min-[1200px]:min-h-0">
                 <div>
-                  <div className="relative mx-auto h-48 w-40">
-                    <div className="absolute inset-x-4 bottom-0 top-5 rounded-[1.8rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),radial-gradient(circle_at_50%_28%,rgba(199,184,255,.48),transparent_4rem)] shadow-[0_28px_90px_rgba(0,0,0,0.32)] backdrop-blur" />
-                    <div className="kids-float absolute left-1/2 top-14 h-16 w-12 -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#f4eefc,#6e5c8d_65%,#171120)] opacity-90 shadow-[0_0_34px_rgba(199,184,255,0.34)]" />
-                    <div className="absolute bottom-9 left-1/2 h-12 w-24 -translate-x-1/2 rounded-t-full bg-[linear-gradient(180deg,#352742,#100b18)]" />
-                    <span className="kids-drift absolute right-0 top-4 h-10 w-10 rounded-full border border-white/15 bg-white/10 shadow-[0_0_28px_rgba(199,184,255,.26)] backdrop-blur" />
-                    <span className="kids-spark absolute bottom-6 left-3 h-px w-28 rotate-[-18deg] bg-white/30" />
+                  <div className="relative mx-auto aspect-[1536/2752] w-36 overflow-hidden rounded-[1.3rem] shadow-[0_28px_90px_rgba(0,0,0,0.36),0_0_46px_rgba(199,184,255,0.28)] ring-1 ring-white/20">
+                    <Image
+                      src={cardBackImage}
+                      alt="Рубашка карты HERO LAB"
+                      fill
+                      sizes="144px"
+                      className="object-cover"
+                      priority
+                      unoptimized
+                    />
                   </div>
 
                   <div className="mt-10 text-center">
@@ -281,9 +232,7 @@ function CardImage({
       <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#b9a7ff]">
         Визуальный образ
       </p>
-      <div className="relative aspect-[3/4] w-full max-w-[340px] overflow-hidden rounded-[1.9rem] bg-[radial-gradient(circle_at_top,rgba(180,160,255,.45),rgba(22,16,40,.95))] shadow-[0_34px_100px_rgba(110,80,255,0.38),0_0_60px_rgba(155,120,255,0.18)] ring-1 ring-white/20">
-        <div className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(135deg,rgba(255,255,255,.24),transparent_34%,rgba(255,255,255,.08)_72%,transparent)]" />
-        <div className="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(to_top,rgba(10,8,22,.58),transparent_45%)]" />
+      <div className="relative aspect-[941/1672] w-full max-w-[340px] overflow-hidden rounded-[1.9rem] bg-[radial-gradient(circle_at_top,rgba(180,160,255,.45),rgba(22,16,40,.95))] shadow-[0_34px_100px_rgba(110,80,255,0.38),0_0_60px_rgba(155,120,255,0.18)] ring-1 ring-white/20">
         {hasError ? (
           <CardImageFallback name={card.name} />
         ) : (
@@ -297,9 +246,6 @@ function CardImage({
             onError={onError}
           />
         )}
-        <div className="absolute inset-x-6 bottom-6 z-30 text-center text-sm font-bold uppercase tracking-[0.08em] text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]">
-          {card.name}
-        </div>
       </div>
       <p className="mt-6 max-w-xs text-center text-sm leading-6 text-white/58">
         Образ карты помогает увидеть состояние не только словами, но и как сцену внутреннего фильма.

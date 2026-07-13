@@ -3,8 +3,6 @@
 import { FormEvent, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
-const formatOptions = ["Open Day", "Intensive", "Guest Day"];
-
 export function KidsSignupForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -28,8 +26,7 @@ export function KidsSignupForm() {
       form.reset();
       setStatus("success");
       trackEvent("form_submit", {
-        form_name: "kids_signup",
-        format: String(payload.format ?? "")
+        form_name: "kids_signup"
       });
       return;
     }
@@ -47,20 +44,6 @@ export function KidsSignupForm() {
         <Field label="Telegram / WhatsApp" name="messenger" />
         <Field label="Имя ребенка" name="childName" required />
         <Field label="Возраст ребенка" name="childAge" type="number" required />
-        <label className="space-y-2">
-          <span className="text-sm font-semibold text-[#4e405f]">Формат участия</span>
-          <select
-            name="format"
-            required
-            className="h-12 w-full rounded-2xl border border-[#d9cde4] bg-white px-4 text-base outline-none transition focus:border-[#7a62b7]"
-          >
-            {formatOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
       <label className="mt-4 block space-y-2">
         <span className="text-sm font-semibold text-[#4e405f]">Комментарий</span>

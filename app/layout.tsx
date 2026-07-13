@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero-lab-main.jpg",
+        url: "/images/hero-lab-main.webp",
         width: 1200,
         height: 800,
         alt: "Кинематографичный AI-мир HERO LAB"
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "HERO LAB — творческая AI-лаборатория",
     description:
       "HERO LAB помогает детям, взрослым и командам создавать визуальные истории, бренды и проекты с помощью AI.",
-    images: ["/images/hero-lab-main.jpg"]
+    images: ["/images/hero-lab-main.webp"]
   },
   icons: {
     icon: "/favicon.svg",

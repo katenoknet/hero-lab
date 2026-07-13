@@ -1,33 +1,40 @@
 import type { Metadata } from "next";
-import { HeroCardDraw } from "@/components/HeroCardDraw";
+import { HeroCardExperience } from "@/components/HeroCardExperience";
 
 export const metadata: Metadata = {
-  title: "Карта героя",
+  title: "Карта Героя",
   description:
-    "Интерактивная карта HERO LAB: вытяните карту героя, получите архетип, вопрос для отражения и маленькую практику.",
+    "Интерактивная страница HERO LAB: выберите карту интуитивно или доверьтесь случаю, чтобы открыть послание Героя.",
   alternates: {
     canonical: "https://www.herolab.studio/hero-card"
   },
   openGraph: {
-    title: "Вытяни карту героя | HERO LAB",
+    title: "Карта Героя | HERO LAB",
     description:
-      "Закрой глаза, подумай о важном вопросе и вытяни карту героя для нового внутреннего сюжета.",
+      "Сформулируй вопрос и выбери одну из 9 карт Героя: интуитивно или случайным образом.",
     url: "https://www.herolab.studio/hero-card",
     images: [
       {
-        url: "/images/hero-lab-main.jpg",
-        width: 1200,
-        height: 800,
-        alt: "Кинематографичный AI-мир HERO LAB"
+        url: "/cards/author-back.png",
+        width: 1536,
+        height: 2752,
+        alt: "Карта Героя HERO LAB"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/hero-lab-main.jpg"]
+    images: ["/cards/author-back.png"]
   }
 };
 
-export default function HeroCardPage() {
-  return <HeroCardDraw />;
+type HeroCardPageProps = {
+  searchParams: Promise<{
+    card?: string;
+  }>;
+};
+
+export default async function HeroCardPage({ searchParams }: HeroCardPageProps) {
+  const params = await searchParams;
+  return <HeroCardExperience initialCardSlug={params.card} />;
 }
