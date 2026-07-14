@@ -245,17 +245,16 @@ export function HomeUniverse() {
         <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-14 min-[1100px]:grid-cols-[42%_58%] min-[1100px]:items-center min-[1100px]:gap-[clamp(72px,6vw,96px)]">
           <RevealSection className="max-w-[590px]">
-            <p className="text-sm font-semibold uppercase text-[var(--hl-accent)]">о чем HERO LAB</p>
+            <p className="text-sm font-semibold uppercase text-[var(--hl-accent)]">почему HERO LAB:</p>
             <h2 className="mt-4 max-w-[590px] text-balance text-[clamp(46px,3.8vw,60px)] font-semibold leading-[1.02] tracking-[-0.04em] max-[1099px]:text-[clamp(42px,8vw,56px)]">
-              Мы превращаем эмоции и реальные истории в cinematic-миры и авторские фильмы.
+              Реальные истории. Визуальные метафоры.
             </h2>
             <div className="mt-8 space-y-5 text-lg leading-8 text-[var(--hl-muted)]">
               <RevealSection as="p" delay={120}>
-                Это творческий способ увидеть себя и свой потенциал.
+                Через анимацию, AI и storytelling мы превращаем жизненные истории в визуальные образы, которые помогают увидеть себя по-новому.
               </RevealSection>
               <RevealSection as="p" delay={220}>
-                Здесь воображение становится визуальным языком, а человек — автором
-                собственного героя и своей истории.
+                Это путь к себе, рассказанный языком образов.
               </RevealSection>
             </div>
           </RevealSection>
