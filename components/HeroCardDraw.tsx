@@ -174,12 +174,12 @@ export function HeroCardDraw() {
                             Хочешь разобрать свою карту глубже?
                           </p>
                           <Link
-                            href="/hero-path"
+                            href="/private"
                             onClick={() =>
                               trackEvent("cta_click", {
                                 cta: "Записаться на личную сессию",
                                 placement: "hero_card_result",
-                                target: "/hero-path",
+                                target: "/private",
                                 card_name: selectedCard.name
                               })
                             }

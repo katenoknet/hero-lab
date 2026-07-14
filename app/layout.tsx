@@ -4,6 +4,7 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { AnalyticsEvents } from "@/components/AnalyticsEvents";
+import { CardPromptPopup } from "@/components/CardPromptPopup";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.herolab.studio"),
@@ -70,6 +71,7 @@ export default function RootLayout({
         <Navigation />
         <main>{children}</main>
         <Footer />
+        <CardPromptPopup />
         <CookieBanner />
         <AnalyticsEvents />
       </body>

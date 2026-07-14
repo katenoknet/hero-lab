@@ -5,7 +5,6 @@ const siteUrl = "https://www.herolab.studio";
 const routes = [
   { path: "/", priority: 1, changeFrequency: "weekly" as const },
   { path: "/kids", priority: 0.9, changeFrequency: "monthly" as const },
-  { path: "/hero-path", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/private", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/practice", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/pricing", priority: 0.85, changeFrequency: "monthly" as const },

@@ -40,6 +40,12 @@ export function Footer() {
               <Link className="block transition hover:text-white" href="/kids">
                 Kids
               </Link>
+              <Link className="block transition hover:text-white" href="/private">
+                Путь героя
+              </Link>
+              <Link className="block transition hover:text-white" href="/hero-card">
+                Вытянуть карту
+              </Link>
               <Link className="block transition hover:text-white" href="/pricing">
                 Прайс
               </Link>

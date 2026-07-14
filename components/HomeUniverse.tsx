@@ -73,7 +73,7 @@ const formats: FormatCard[] = [
     prices: [{ value: "$250 / 25 000 ₽", note: "2 часа" }],
     action: "Записаться",
     secondaryAction: "Подробнее",
-    secondaryHref: "/hero-path",
+    secondaryHref: "/private",
     inquiry: {
       title: "Individual Creative Session",
       cta: "Записаться",

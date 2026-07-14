@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
 const navItems = [
   { href: "/", label: "Главная" },
   { href: "/kids", label: "Kids" },
-  { href: "/hero-card", label: "Карта" },
-  { href: "/hero-path", label: "Путь героя" }
+  { href: "/private", label: "Путь героя" },
+  { href: "/hero-card", label: "Вытянуть карту" }
 ];
 
 const priceItem = { href: "/pricing", label: "Прайс" };

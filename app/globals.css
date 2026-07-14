@@ -290,6 +290,105 @@ body {
   }
 }
 
+@keyframes hero-meaning-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-meaning-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-orbit-soft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(-7px, 6px, 0) rotate(10deg) scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes hero-marker-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(216, 194, 141, 0);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(216, 194, 141, 0.22);
+  }
+}
+
+@keyframes hero-message-sheen {
+  0% {
+    transform: translateX(-135%) rotate(18deg);
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.18;
+  }
+  52%, 100% {
+    transform: translateX(145%) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+.hero-meaning-panel {
+  opacity: 0;
+  animation: hero-meaning-panel-in 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--panel-delay, 0ms) both;
+}
+
+.hero-meaning-line,
+.hero-meaning-chip {
+  opacity: 0;
+  animation: hero-meaning-item-in 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, var(--chip-delay, 120ms)) both;
+}
+
+.hero-orbit-ring {
+  animation: hero-orbit-soft 7.5s ease-in-out infinite;
+}
+
+.hero-orbit-diamond {
+  animation: hero-orbit-soft 8.4s ease-in-out 520ms infinite reverse;
+}
+
+.hero-feeling-star,
+.hero-feeling-marker {
+  animation: hero-marker-breathe 3.8s ease-in-out var(--marker-delay, 0ms) infinite;
+}
+
+.hero-message-panel::after {
+  content: "";
+  position: absolute;
+  inset: -40% -18%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(216, 194, 141, 0.24), transparent);
+  animation: hero-message-sheen 7.5s ease-in-out 1.2s infinite;
+}
+
+.hero-message-line {
+  animation: hero-orbit-soft 9s ease-in-out infinite;
+}
+
+.hero-message-hl {
+  animation: hero-marker-breathe 5.2s ease-in-out infinite;
+}
+
 .hl-noise {
   position: relative;
   isolation: isolate;
@@ -356,6 +455,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-meaning-panel,
+  .hero-meaning-line,
+  .hero-meaning-chip,
+  .hero-orbit-ring,
+  .hero-orbit-diamond,
+  .hero-feeling-star,
+  .hero-feeling-marker,
+  .hero-message-panel::after,
+  .hero-message-line,
+  .hero-message-hl {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-message-panel::after {
+    opacity: 0;
   }
 
   *,

@@ -139,10 +139,10 @@ function IntroSection({ onModeSelect }: { onModeSelect: (mode: CardMode) => void
       <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.24em] text-[#d8c28d]">
         Карта Героя
       </p>
-      <h1 className="animate-fade-up-delay mt-5 text-[clamp(2.75rem,8vw,6.75rem)] font-semibold leading-[0.96] tracking-normal">
-        <span className="block">Какую историю</span>
-        <span className="block">рассказывает твой Герой</span>
-        <span className="block">сегодня?</span>
+      <h1 className="animate-fade-up-delay mt-5 text-[clamp(1.65rem,6.8vw,4.75rem)] font-semibold leading-[0.98] tracking-normal">
+        <span className="block whitespace-nowrap">Какую историю</span>
+        <span className="block whitespace-nowrap">рассказывает твой Герой</span>
+        <span className="block whitespace-nowrap">сегодня?</span>
       </h1>
       <p className="animate-fade-up-delay-2 mx-auto mt-7 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
         Сформулируй вопрос. Не ищи прогноз - позволь карте подсветить твой следующий честный шаг.
@@ -497,40 +497,39 @@ function CardMeaning({
           <p className="mt-6 text-base leading-8 text-[#392c50]">{card.description}</p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <TextBlock title="Вопросы Герою" items={card.questions} />
-            <PillBlock title="Что чувствует твой Герой?" items={card.emotions} />
-            <PillBlock title="Выбор Героя" items={card.choices} />
-            <div className="rounded-[1.35rem] border border-[#ded6ed] bg-white/62 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7a62b7]">Послание Hero Lab</p>
-              <p className="mt-4 text-base leading-7 text-[#392c50]">{card.finalMessage}</p>
-            </div>
+            <TextBlock title="Вопросы Герою" items={card.questions} delay={0} />
+            <FeelingBlock title="Что чувствует твой Герой?" items={card.emotions} delay={90} />
+            <PillBlock title="Выбор Героя" items={card.choices} delay={180} />
+            <HeroLabMessage message={card.finalMessage} delay={270} />
           </div>
 
-          <ShareActions card={card} onToast={onToast} />
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-9 flex flex-col gap-3 lg:flex-row lg:items-center">
             <Link
-              href="/hero-path"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#1d122d] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_42px_rgba(29,18,45,0.18)] transition hover:-translate-y-0.5 hover:bg-[#2a1a42] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
+              href="/private"
+              className="inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-[#1d122d] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_18px_54px_rgba(29,18,45,0.2)] transition hover:-translate-y-0.5 hover:bg-[#2a1a42] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
             >
               Начать практику
             </Link>
+            <ShareActions card={card} onToast={onToast} />
+          </div>
+
+          <div className="mt-7 flex flex-col gap-3 text-sm font-semibold text-[#7f728d] sm:flex-row sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => onViewChange("artwork")}
-              className="min-h-12 rounded-full border border-transparent px-6 py-3 text-sm font-semibold text-[#62556f] transition hover:bg-white/56 focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
+              className="inline-flex min-h-10 items-center justify-center rounded-full px-2 transition hover:text-[#1d122d] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
             >
               Вернуться к образу
             </button>
+            <span className="hidden h-1 w-1 rounded-full bg-[#c7bddf] sm:block" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={onReset}
+              className="inline-flex min-h-10 items-center justify-center rounded-full px-2 transition hover:text-[#1d122d] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
+            >
+              {mode === "random" ? "Выбрать другую карту" : "Выбрать другую карту"}
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onReset}
-            className="mt-7 min-h-11 text-sm font-semibold text-[#62556f] underline decoration-[#c7bddf] underline-offset-4 transition hover:text-[#1d122d] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
-          >
-            {mode === "random" ? "Вытянуть другую карту" : "Выбрать другую карту"}
-          </button>
         </div>
       </div>
       <SessionCta />
@@ -545,7 +544,7 @@ function SessionCta() {
         Хочешь разобрать свою карту глубже?
       </h2>
       <Link
-        href="/hero-path"
+        href="/private"
         className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-white px-8 py-4 text-center text-base font-semibold text-[#14101d] shadow-[0_18px_60px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:bg-[#f4f1ff] focus:outline-none focus:ring-2 focus:ring-[#d8c28d] focus:ring-offset-2 focus:ring-offset-[#1d122d] sm:w-auto sm:min-w-[360px]"
       >
         Записаться на личную сессию
@@ -554,13 +553,17 @@ function SessionCta() {
   );
 }
 
-function TextBlock({ title, items }: { title: string; items: string[] }) {
+function TextBlock({ title, items, delay }: { title: string; items: string[]; delay: number }) {
   return (
-    <div className="rounded-[1.35rem] border border-[#ded6ed] bg-white/62 p-5">
+    <div className="hero-meaning-panel rounded-[1.35rem] border border-[#ded6ed] bg-white/62 p-5" style={{ "--panel-delay": `${delay}ms` } as CSSProperties}>
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7a62b7]">{title}</p>
       <ul className="mt-4 space-y-3 text-base leading-7 text-[#392c50]">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3">
+        {items.map((item, index) => (
+          <li
+            key={item}
+            className="hero-meaning-line flex gap-3"
+            style={{ "--line-delay": `${delay + 120 + index * 70}ms` } as CSSProperties}
+          >
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b99755]" aria-hidden="true" />
             <span>{item}</span>
           </li>
@@ -570,16 +573,79 @@ function TextBlock({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function PillBlock({ title, items }: { title: string; items: string[] }) {
+function PillBlock({ title, items, delay }: { title: string; items: string[]; delay: number }) {
   return (
-    <div className="rounded-[1.35rem] border border-[#ded6ed] bg-white/62 p-5">
+    <div className="hero-meaning-panel rounded-[1.35rem] border border-[#ded6ed] bg-white/62 p-5" style={{ "--panel-delay": `${delay}ms` } as CSSProperties}>
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7a62b7]">{title}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        {items.map((item) => (
-          <span key={item} className="rounded-full border border-[#d8d2ec] bg-white/74 px-3 py-2 text-sm font-semibold text-[#392c50]">
+        {items.map((item, index) => (
+          <span
+            key={item}
+            className="hero-meaning-chip rounded-full border border-[#d8d2ec] bg-white/74 px-3 py-2 text-sm font-semibold text-[#392c50]"
+            style={{ "--chip-delay": `${delay + 120 + index * 58}ms` } as CSSProperties}
+          >
             {item}
           </span>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function FeelingBlock({ title, items, delay }: { title: string; items: string[]; delay: number }) {
+  const markers = ["✦", "◇", "◐", "✧", "△", "◎", "☾", "✺", "□"];
+
+  return (
+    <div
+      className="hero-meaning-panel relative overflow-hidden rounded-[1.35rem] border border-[#d8c28d]/42 bg-[linear-gradient(145deg,rgba(255,255,255,0.76),rgba(244,236,255,0.72))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.78)]"
+      style={{ "--panel-delay": `${delay}ms` } as CSSProperties}
+    >
+      <span className="hero-orbit-ring pointer-events-none absolute right-5 top-5 h-16 w-16 rounded-full border border-[#d8c28d]/28" aria-hidden="true" />
+      <span className="hero-orbit-diamond pointer-events-none absolute right-10 top-10 h-10 w-10 rotate-45 border border-[#7a62b7]/16" aria-hidden="true" />
+      <div className="relative flex items-center gap-3">
+        <span className="hero-feeling-star grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#d8c28d]/55 bg-white/70 text-[#b99755]" aria-hidden="true">
+          ✦
+        </span>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7a62b7]">{title}</p>
+      </div>
+      <div className="relative mt-5 grid gap-2 sm:grid-cols-2">
+        {items.map((item, index) => (
+          <span
+            key={item}
+            className="hero-meaning-chip inline-flex min-h-10 items-center gap-2 rounded-full border border-[#d8d2ec] bg-white/78 px-3 py-2 text-sm font-semibold text-[#392c50] shadow-[0_8px_24px_rgba(83,57,150,0.06)]"
+            style={{ "--chip-delay": `${delay + 130 + index * 62}ms` } as CSSProperties}
+          >
+            <span
+              className="hero-feeling-marker grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#f3ecff] text-xs text-[#b99755]"
+              style={{ "--marker-delay": `${index * 180}ms` } as CSSProperties}
+              aria-hidden="true"
+            >
+              {markers[index % markers.length]}
+            </span>
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function HeroLabMessage({ message, delay }: { message: string; delay: number }) {
+  return (
+    <div
+      className="hero-meaning-panel hero-message-panel relative overflow-hidden rounded-[1.35rem] border border-[#d8c28d]/44 bg-[#1d122d] p-5 text-white shadow-[0_18px_54px_rgba(29,18,45,0.18)]"
+      style={{ "--panel-delay": `${delay}ms` } as CSSProperties}
+    >
+      <span className="hero-message-line pointer-events-none absolute -right-8 -top-10 h-28 w-28 rotate-12 border border-[#d8c28d]/20" aria-hidden="true" />
+      <span className="hero-message-hl pointer-events-none absolute bottom-5 right-6 text-5xl leading-none text-[#d8c28d]/12" aria-hidden="true">
+        HL
+      </span>
+      <div className="relative">
+        <div className="flex items-center gap-3">
+          <span className="h-px w-8 bg-[#d8c28d]/56" aria-hidden="true" />
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d8c28d]">Послание Hero Lab</p>
+        </div>
+        <p className="mt-5 text-base font-semibold leading-7 text-white/88">{message}</p>
       </div>
     </div>
   );
@@ -620,18 +686,18 @@ function ShareActions({ card, onToast }: { card: HeroCard; onToast: (message: st
   }
 
   return (
-    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+    <div className="flex flex-col gap-3 sm:flex-row">
       <button
         type="button"
         onClick={saveCard}
-        className="min-h-12 rounded-full border border-[#d8d2ec] bg-white px-6 py-3 text-sm font-semibold text-[#1d122d] transition hover:-translate-y-0.5 hover:border-[#7a62b7] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
+        className="min-h-12 rounded-full border border-[#d8d2ec] bg-white/42 px-5 py-3 text-sm font-semibold text-[#4e405f] transition hover:-translate-y-0.5 hover:border-[#7a62b7] hover:bg-white/72 hover:text-[#1d122d] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
       >
-        Скачать карту
+        Скачать
       </button>
       <button
         type="button"
         onClick={() => void shareCard()}
-        className="min-h-12 rounded-full border border-[#d8d2ec] bg-white px-6 py-3 text-sm font-semibold text-[#1d122d] transition hover:-translate-y-0.5 hover:border-[#7a62b7] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
+        className="min-h-12 rounded-full border border-[#d8d2ec] bg-white/42 px-5 py-3 text-sm font-semibold text-[#4e405f] transition hover:-translate-y-0.5 hover:border-[#7a62b7] hover:bg-white/72 hover:text-[#1d122d] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
       >
         Поделиться
       </button>
