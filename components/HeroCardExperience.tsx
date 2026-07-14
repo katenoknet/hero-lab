@@ -608,11 +608,11 @@ function ShareActions({ card, onToast }: { card: HeroCard; onToast: (message: st
     const nextSavedCards = Array.from(new Set([...savedCards, card.id]));
     window.localStorage.setItem(savedCardsKey, JSON.stringify(nextSavedCards));
 
-    downloadCardImage(card.artworkImage, `${card.number}-${card.slug}-art`);
+    downloadCardImage(card.artworkImage, getCardDownloadName(card, "art"));
 
     if (card.meaningImage) {
       window.setTimeout(() => {
-        downloadCardImage(card.meaningImage!, `${card.number}-${card.slug}-meaning`);
+        downloadCardImage(card.meaningImage!, getCardDownloadName(card, "meaning"));
       }, 250);
     }
 
@@ -803,11 +803,61 @@ function downloadCardImage(imagePath: string, fileName: string) {
   const extension = imagePath.split(".").pop()?.split("?")[0] || "png";
 
   link.href = imagePath;
-  link.download = `hero-lab-card-${fileName}.${extension}`;
+  link.download = `${fileName}.${extension}`;
   link.rel = "noreferrer";
   document.body.appendChild(link);
   link.click();
   link.remove();
+}
+
+function getCardDownloadName(card: HeroCard, side: "art" | "meaning") {
+  return `hero-lab-card-${card.number}-${transliterateForFileName(card.title)}-${side}`;
+}
+
+function transliterateForFileName(value: string) {
+  const letters: Record<string, string> = {
+    а: "a",
+    б: "b",
+    в: "v",
+    г: "g",
+    д: "d",
+    е: "e",
+    ё: "e",
+    ж: "zh",
+    з: "z",
+    и: "i",
+    й: "y",
+    к: "k",
+    л: "l",
+    м: "m",
+    н: "n",
+    о: "o",
+    п: "p",
+    р: "r",
+    с: "s",
+    т: "t",
+    у: "u",
+    ф: "f",
+    х: "h",
+    ц: "ts",
+    ч: "ch",
+    ш: "sh",
+    щ: "sch",
+    ъ: "",
+    ы: "y",
+    ь: "",
+    э: "e",
+    ю: "yu",
+    я: "ya"
+  };
+
+  return value
+    .toLowerCase()
+    .split("")
+    .map((letter) => letters[letter] ?? letter)
+    .join("")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function readStoredIds(key: string) {
