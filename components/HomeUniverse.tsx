@@ -197,8 +197,7 @@ export function HomeUniverse() {
             <RevealTitle as="h1" className="mt-6 max-w-4xl text-6xl font-semibold leading-[0.95] sm:text-7xl lg:text-8xl" lines={["HERO LAB"]} />
             <RevealTitle className="mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white/90 sm:text-5xl" lines={["Место, где", "рождаются герои"]} delay={120} />
             <RevealSection delay={220} className="mt-7 max-w-2xl text-lg leading-8 text-white/70">
-              Творческая AI-лаборатория для детей и взрослых на стыке кино,
-              storytelling, AI и визуальной трансформации.
+              Творческая лаборатория визуальной трансформации для детей и взрослых.
             </RevealSection>
             <a
               href="#manifest"
