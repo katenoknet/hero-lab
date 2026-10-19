@@ -12,6 +12,7 @@ const navItems = [
 ];
 
 const highlightedItem = { href: "/hero-card", label: "Карта дня" };
+const supportItem = { href: "/support", label: "Поддержать" };
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -79,6 +80,16 @@ export function Navigation() {
             </div>
 
             <Link
+              href={supportItem.href}
+              className={`inline-flex h-10 items-center justify-center rounded-[24px] border border-[#dcd6fa] bg-[#faf9ff] px-4 text-sm font-semibold text-[#39245d] transition duration-200 hover:border-[#c6baf2] hover:bg-[#f3f0ff] ${
+                pathname.startsWith(supportItem.href) ? "bg-[#f0edff]" : ""
+              }`}
+            >
+              <span aria-hidden="true" className="mr-1.5 text-base leading-none">♡</span>
+              {supportItem.label}
+            </Link>
+
+            <Link
               href={highlightedItem.href}
               className={`rounded-full px-5 py-2.5 text-sm font-bold shadow-[0_8px_22px_rgba(117,104,232,0.16)] transition duration-200 hover:shadow-[0_10px_26px_rgba(117,104,232,0.2)] ${
                 pathname.startsWith(highlightedItem.href)
@@ -142,6 +153,15 @@ export function Navigation() {
                   );
                 })}
               </div>
+
+              <Link
+                href={supportItem.href}
+                className="mt-2 flex h-10 items-center justify-center rounded-[24px] border border-[#dcd6fa] bg-[#faf9ff] px-4 text-sm font-semibold text-[#39245d] transition hover:border-[#c6baf2] hover:bg-[#f3f0ff]"
+                onClick={() => setIsOpen(false)}
+              >
+                <span aria-hidden="true" className="mr-1.5 text-base leading-none">♡</span>
+                {supportItem.label}
+              </Link>
 
               <Link
                 href={highlightedItem.href}

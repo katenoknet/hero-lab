@@ -6,6 +6,28 @@ import { Navigation } from "@/components/Navigation";
 import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 import { CardPromptPopup } from "@/components/CardPromptPopup";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.herolab.studio/#organization",
+      name: "HERO LAB",
+      url: "https://www.herolab.studio",
+      logo: "https://www.herolab.studio/favicon.svg",
+      description: "Творческая AI-лаборатория для визуальных миров, детских проектов и авторских историй."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.herolab.studio/#website",
+      url: "https://www.herolab.studio",
+      name: "HERO LAB",
+      inLanguage: "ru-RU",
+      publisher: { "@id": "https://www.herolab.studio/#organization" }
+    }
+  ]
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.herolab.studio"),
   title: {
@@ -68,6 +90,10 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <Navigation />
         <main>{children}</main>
         <Footer />

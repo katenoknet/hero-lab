@@ -5,6 +5,9 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Herokriss",
   description: "Секретная страница HERO LAB: выберите свой путь в визуальной AI-лаборатории.",
+  alternates: {
+    canonical: "https://www.herolab.studio/herokriss"
+  },
   robots: {
     index: false,
     follow: false
@@ -208,6 +211,24 @@ export default function HerokrissPage() {
                   </span>
                 </Link>
               ))}
+            </div>
+          </section>
+
+          <section className="mx-auto mt-4 max-w-6xl overflow-hidden rounded-[24px] border border-[#d9c6f7] bg-[#21123b] px-5 py-6 text-white shadow-[0_20px_46px_rgba(70,42,112,0.18)] sm:mt-6 sm:rounded-[30px] sm:px-9 sm:py-9">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#d8c28d]">Авторский проект HERO LAB</p>
+                <h2 className="mt-3 text-2xl font-semibold leading-tight sm:text-4xl">Поддержите фильм «The Immigrant&apos;s Dream»</h2>
+                <p className="mt-3 text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
+                  История о людях, а не о суждениях. Ваш вклад помогает пройти первый этап производства и рассказать её бережно, честно и красиво.
+                </p>
+              </div>
+              <Link
+                href="/support"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#f4edff] px-6 py-3.5 text-sm font-semibold text-[#432274] transition hover:bg-white sm:px-7"
+              >
+                Поддержать проект →
+              </Link>
             </div>
           </section>
 

@@ -6,6 +6,25 @@ export const metadata: Metadata = {
   description: "Поддержите создание авторского фильма HERO LAB.",
   alternates: {
     canonical: "https://www.herolab.studio/support"
+  },
+  openGraph: {
+    title: "Поддержать фильм Immigrant’s Dream | HERO LAB",
+    description: "Поддержите создание авторского фильма HERO LAB — истории о людях, а не о суждениях.",
+    url: "https://www.herolab.studio/support",
+    images: [
+      {
+        url: "/images/author-ai-film-main-2.webp",
+        width: 1536,
+        height: 1024,
+        alt: "Авторский фильм HERO LAB"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Поддержать фильм Immigrant’s Dream | HERO LAB",
+    description: "Поддержите создание авторского фильма HERO LAB.",
+    images: ["/images/author-ai-film-main-2.webp"]
   }
 };
 
@@ -107,7 +126,11 @@ export default function SupportPage() {
 
           <article className="mx-auto mt-5 flex max-w-4xl flex-col gap-5 rounded-3xl border border-[#dad9fc] bg-[#efedff] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div className="flex items-center gap-4">
-              <div className="flex -space-x-2 text-3xl" aria-hidden="true"><span>₿</span><span>♦</span><span>₮</span></div>
+              <div className="flex -space-x-2" aria-label="Bitcoin, Ethereum и USDT">
+                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#efedff] bg-[#f7931a] text-xl font-bold text-white">₿</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#efedff] bg-[#627eea] text-base text-white">◆</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#efedff] bg-[#26a17b] text-lg font-bold text-white">₮</span>
+              </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#15131e]">Для любых стран</p>
                 <p className="mt-1 text-sm text-[#706c7d]">Криптовалюта / Crypto</p>

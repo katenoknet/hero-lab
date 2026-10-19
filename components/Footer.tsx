@@ -56,6 +56,9 @@ export function Footer() {
               <Link className="block transition hover:text-white" href="/pricing">
                 Прайс
               </Link>
+              <Link className="block transition hover:text-white" href="/journal">
+                HERO LAB JOURNAL
+              </Link>
               <Link className="block transition hover:text-white" href="/#projects">
                 Проекты
               </Link>
