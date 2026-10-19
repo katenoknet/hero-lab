@@ -40,7 +40,7 @@ export function Footer() {
 
           <div>
             <p className="text-xs font-semibold uppercase text-white/40">Навигация</p>
-            <div className="mt-4 grid grid-flow-col grid-rows-4 gap-x-8 gap-y-3 text-sm text-white/70">
+            <div className="mt-4 inline-grid grid-flow-col grid-rows-4 gap-x-6 gap-y-3 text-sm text-white/70">
               <Link className="block transition hover:text-white" href="/">
                 Главная
               </Link>

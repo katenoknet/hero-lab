@@ -21,8 +21,8 @@ const paymentOptions = [
     flag: "🇺🇸",
     title: "Для США",
     description: "Zelle · kkorobkova89@gmail.com",
-    href: "mailto:kkorobkova89@gmail.com?subject=Поддержка%20фильма",
-    action: "Написать"
+    href: "https://enroll.zellepay.com/qr-codes?data=eyJuYW1lIjoiS1JJU1RJTkEiLCJhY3Rpb24iOiJwYXltZW50IiwidG9rZW4iOiJra29yb2Jrb3ZhODlAZ21haWwuY29tIn0=",
+    action: "Перевести"
   }
 ];
 
