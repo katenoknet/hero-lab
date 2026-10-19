@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 function TelegramIcon() {
   return (
@@ -19,10 +22,14 @@ function InstagramIcon() {
 }
 
 export function Footer() {
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/herokriss")) return null;
+
   return (
     <footer className="bg-[#120b1f] text-white">
       <div className="section-shell py-12">
-        <div className="grid gap-10 border-b border-white/10 pb-10 lg:grid-cols-[1.15fr_0.75fr_0.75fr_0.9fr]">
+        <div className="grid gap-8 border-b border-white/10 pb-10 lg:max-w-[1120px] lg:grid-cols-[1.15fr_0.75fr_0.75fr_0.9fr]">
           <div>
             <p className="text-sm font-semibold uppercase">HERO LAB</p>
             <p className="mt-4 max-w-sm text-sm leading-6 text-white/60">
@@ -33,7 +40,7 @@ export function Footer() {
 
           <div>
             <p className="text-xs font-semibold uppercase text-white/40">Навигация</p>
-            <div className="mt-4 space-y-3 text-sm text-white/70">
+            <div className="mt-4 grid grid-flow-col grid-rows-4 gap-x-8 gap-y-3 text-sm text-white/70">
               <Link className="block transition hover:text-white" href="/">
                 Главная
               </Link>
@@ -52,6 +59,9 @@ export function Footer() {
               <Link className="block transition hover:text-white" href="/#projects">
                 Проекты
               </Link>
+              <Link className="block transition hover:text-white" href="/support">
+                Поддержать фильм
+              </Link>
             </div>
           </div>
 
@@ -60,6 +70,9 @@ export function Footer() {
             <div className="mt-4 space-y-3 text-sm text-white/70">
               <Link className="block transition hover:text-white" href="/privacy">
                 Политика конфиденциальности
+              </Link>
+              <Link className="block transition hover:text-white" href="/offer">
+                Договор оферты
               </Link>
               <a
                 className="flex items-center gap-2 transition hover:text-white"

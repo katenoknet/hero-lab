@@ -6,26 +6,31 @@ import { useEffect, useState } from "react";
 
 const navItems = [
   { href: "/", label: "Главная" },
-  { href: "/kids", label: "Kids" },
   { href: "/private", label: "Путь героя" },
-  { href: "/hero-card", label: "Вытянуть карту" }
+  { href: "/kids", label: "Kids" },
+  { href: "/pricing", label: "Прайс" }
 ];
 
-const priceItem = { href: "/pricing", label: "Прайс" };
+const highlightedItem = { href: "/hero-card", label: "Карта дня" };
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const pathname = usePathname();
+  const isHiddenPage = pathname.startsWith("/herokriss");
 
   useEffect(() => {
+    if (isHiddenPage) return;
+
     const updateHeaderState = () => setIsCompact(window.scrollY > 28);
 
     updateHeaderState();
     window.addEventListener("scroll", updateHeaderState, { passive: true });
 
     return () => window.removeEventListener("scroll", updateHeaderState);
-  }, []);
+  }, [isHiddenPage]);
+
+  if (isHiddenPage) return null;
 
   return (
     <header
@@ -74,14 +79,14 @@ export function Navigation() {
             </div>
 
             <Link
-              href={priceItem.href}
+              href={highlightedItem.href}
               className={`rounded-full px-5 py-2.5 text-sm font-bold shadow-[0_8px_22px_rgba(117,104,232,0.16)] transition duration-200 hover:shadow-[0_10px_26px_rgba(117,104,232,0.2)] ${
-                pathname.startsWith(priceItem.href)
+                pathname.startsWith(highlightedItem.href)
                   ? "bg-[var(--hl-accent)] text-white"
                   : "bg-[var(--hl-accent)] text-white hover:bg-lilac"
               }`}
             >
-              {priceItem.label}
+              {highlightedItem.label}
             </Link>
           </div>
 
@@ -139,11 +144,11 @@ export function Navigation() {
               </div>
 
               <Link
-                href={priceItem.href}
+                href={highlightedItem.href}
                 className="mt-2 block rounded-full bg-[var(--hl-accent)] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_22px_rgba(117,104,232,0.16)] transition duration-200 hover:bg-lilac hover:shadow-[0_10px_26px_rgba(117,104,232,0.2)]"
                 onClick={() => setIsOpen(false)}
               >
-                {priceItem.label}
+                {highlightedItem.label}
               </Link>
             </div>
           </div>

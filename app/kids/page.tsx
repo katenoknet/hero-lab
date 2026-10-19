@@ -4,16 +4,16 @@ import { KidsSignupForm } from "@/components/KidsSignupForm";
 import { RevealSection } from "@/components/RevealSection";
 
 export const metadata: Metadata = {
-  title: "HERO LAB KIDS — AI-лаборатория для детей 10–13 лет",
+  title: "HERO LAB KIDS — AI-лаборатория для детей 10–14 лет",
   description:
-    "7-дневный AI-интенсив HERO LAB KIDS для детей 10–13 лет: герой, сценарий, съемка, актерское мастерство, английский и свой мини-фильм.",
+    "Творческие мастер-классы и интенсивы HERO LAB KIDS, где дети через анимации, AI и storytelling учатся понимать эмоции и создавать собственные истории.",
   alternates: {
     canonical: "https://www.herolab.studio/kids"
   },
   openGraph: {
-    title: "HERO LAB KIDS — AI-лаборатория для детей 10–13 лет",
+    title: "HERO LAB KIDS — AI-лаборатория для детей 10–14 лет",
     description:
-      "Съемка, актерское мастерство, AI и английский через творчество. Ребенок создает героя и свой мини-фильм.",
+      "AI-лаборатория для детей 10–14 лет: анимации, storytelling, эмоции, воображение и собственные истории.",
     url: "https://www.herolab.studio/kids",
     images: [
       {
@@ -32,34 +32,29 @@ export const metadata: Metadata = {
 
 const results = [
   {
-    icon: "✨",
-    title: "Собственного героя",
-    text: "Не просто картинку, а персонажа с характером, эмоциями и своим визуальным миром."
+    icon: "💜",
+    title: "Эмоциональный интеллект",
+    text: "Дети учатся понимать свои состояния, называть эмоции и чувствовать больше уверенности в себе."
+  },
+  {
+    icon: "🧠",
+    title: "Креативное и логическое мышление",
+    text: "Идеи превращаются в понятную структуру: герой, мир, сценарий, сцены и визуальная последовательность."
+  },
+  {
+    icon: "🎤",
+    title: "Самовыражение и выступления",
+    text: "Ребенок пробует проявляться через голос, образ, камеру, презентацию и творческую подачу."
+  },
+  {
+    icon: "👥",
+    title: "Командная работа",
+    text: "Дети учатся слышать друг друга, собирать идеи вместе и презентовать свои решения."
   },
   {
     icon: "🎬",
-    title: "Мини-мультфильм",
-    text: "Короткую cinematic-историю со сценами, озвучкой и финальной премьерой."
-  },
-  {
-    icon: "🎭",
-    title: "Уверенность в самовыражении",
-    text: "Ребенок учится проявляться через камеру, голос, эмоции и творчество."
-  },
-  {
-    icon: "🇺🇸",
-    title: "Английский через творчество",
-    text: "Практика языка через кино, персонажей, озвучку и игровые форматы."
-  },
-  {
-    icon: "🚀",
-    title: "Опыт создания “от идеи до результата”",
-    text: "Ребенок проходит путь автора: от первого образа до готового мультфильма."
-  },
-  {
-    icon: "💜",
-    title: "Понимание своих эмоций",
-    text: "Через персонажей и визуальные образы детям легче понимать свои состояния и фантазию."
+    title: "Персонажи, миры и AI-анимация",
+    text: "Участники создают собственные визуальные истории, героев и маленькие анимационные сцены."
   }
 ];
 
@@ -75,18 +70,18 @@ const kidReasons = [
     label: "Minecraft-inspired animated world"
   },
   {
-    title: "Своя премьера",
-    text: "Финальный показ маленького фильма.",
-    label: "premiere of a mini-movie"
+    title: "Своя история",
+    text: "Визуальная идея, которую ребенок может показать и объяснить другим.",
+    label: "presentation of a visual AI story"
   }
 ];
 
 const parentTrust = [
   { icon: "", text: "Не пассивный экран, а активное творчество" },
-  { icon: "👥", text: "Маленькая группа 5–8 участников" },
+  { icon: "👥", text: "Творческие группы для детей и подростков" },
   { icon: "🧠", text: "Безопасное знакомство с AI" },
   { icon: "🎬", text: "Финальный результат, которым ребенок гордится" },
-  { icon: "🇺🇸", text: "Английский язык проходят через живую практику и игру" },
+  { icon: "🎤", text: "Развивается речь, презентация идей и уверенность" },
   { icon: "✨", text: "Развивается воображение, речь, уверенность и умение проявляться" }
 ];
 
@@ -145,16 +140,21 @@ export default function KidsPage() {
         <div>
           <SectionLabel>HERO LAB KIDS</SectionLabel>
           <h1 className="mt-5 max-w-3xl text-5xl font-semibold leading-[1.03] sm:text-6xl lg:text-7xl">
-            Создай свой первый мультфильм
+            AI-лаборатория
           </h1>
+          <p className="mt-3 text-2xl font-semibold leading-tight text-[#7a62b7] sm:text-3xl">
+            для детей 10–14 лет
+          </p>
           <p className="mt-6 max-w-2xl text-xl leading-8 text-[#4e405f]">
-            7-дневный AI-интенсив для детей 10–13 лет.
+            Творческие мастер-классы и интенсивы, где дети через анимации, AI и storytelling учатся понимать свои эмоции,
+            раскрывать воображение и создавать собственные истории.
           </p>
           <p className="mt-4 max-w-2xl text-lg font-semibold leading-8 text-[#1d122d]">
-            Герой • сценарий • съёмка • актёрское мастерство • английский • свой мини-фильм.
+            Эмоции • персонажи • визуальные миры • AI-анимация • презентация идей.
           </p>
           <p className="mt-6 max-w-2xl text-base leading-7 text-[#74677f]">
-            Не просто “сидеть в телефоне”, а создавать собственные миры и учиться быть автором своей истории.
+            Не просто “сидеть в телефоне”, а раскрывать фантазию, пробовать новые инструменты и учиться быть автором
+            своей истории.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
@@ -183,21 +183,23 @@ export default function KidsPage() {
             </a>
           </div>
           <p className="mt-8 border-t border-[#ddd1e8] pt-5 text-sm font-medium text-[#74677f]">
-            5–8 участников • 10–13 лет
+            Мастер-классы • интенсивы • творческие группы
           </p>
         </div>
 
         <div>
           <div className="overflow-hidden rounded-[2rem] shadow-[0_18px_58px_rgba(29,18,45,0.08)]">
-            <Image
-              src="/images/kids-hero-emotions.jpg"
-              alt="Кинематографичный постер HERO LAB KIDS: ребенок создает героя и мир для мини-мультфильма"
-              width={1200}
-              height={800}
-              priority
-              sizes="(min-width: 1024px) 52vw, 100vw"
+            <video
               className="aspect-[4/3] w-full object-cover"
-            />
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="/images/kids-hero-emotions.jpg"
+              aria-label="Видео HERO LAB KIDS: дети создают героя, мир и визуальную AI-историю"
+            >
+              <source src="/videos/kids-hero.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </section>
@@ -205,9 +207,9 @@ export default function KidsPage() {
       <section className="section-shell py-20">
         <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr]">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <SectionLabel>результат</SectionLabel>
+            <SectionLabel>программа</SectionLabel>
             <h2 className="mt-3 max-w-md text-5xl font-semibold leading-[1.05] sm:text-6xl">
-              Что ребенок унесет с собой?
+              Что развивает программа
             </h2>
             <div className="relative mt-16 h-56 w-56" aria-hidden="true">
               <div className="absolute left-4 top-8 h-36 w-36 rounded-[2rem] bg-[linear-gradient(135deg,#ffe9a8_0%,#f8a4d8_55%,#a7e7cf_100%)] shadow-[0_28px_90px_rgba(214,64,159,0.22)]" />
@@ -242,7 +244,7 @@ export default function KidsPage() {
               </h2>
             </div>
             <p className="max-w-2xl text-lg leading-8 text-white/75">
-              Потому что это похоже на создание собственного мультфильма, только главный автор и герой здесь сам ребенок.
+              Потому что ребенок придумывает героя, мир и визуальную историю, где главным автором становится он сам.
             </p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -329,7 +331,7 @@ export default function KidsPage() {
               </p>
               <p>
                 На занятиях дети не просто знакомятся с нейросетями. Они учатся экологично использовать AI — не только
-                потреблять контент, а создавать собственные миры, героев, эмоции и мини-мультфильмы. Через кино,
+                потреблять контент, а создавать собственные миры, героев, эмоции и AI-анимации. Через кино,
                 визуальный storytelling, актерские практики и анимацию ребенок проходит путь автора: от первой идеи
                 до собственной премьеры.
               </p>
@@ -369,7 +371,7 @@ export default function KidsPage() {
         <div className="max-w-3xl">
           <SectionLabel>как это происходит</SectionLabel>
           <h2 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">
-            От идеи до своей премьеры
+            От идеи до своей истории
           </h2>
           <p className="mt-5 text-lg leading-8 text-[#62556f]">
             Дети придумывают героя, пробуют себя в кадре, работают с голосом, эмоциями и визуальными образами,
@@ -405,16 +407,17 @@ export default function KidsPage() {
           <div className="grid gap-10 rounded-[2rem] bg-[#28193b] p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:p-12">
             <div className="flex flex-col justify-between">
               <div>
-                <p className="text-sm font-semibold uppercase text-[#b9a7ff]">ФИНАЛЬНЫЙ АКЦЕНТ</p>
+                <p className="text-sm font-semibold uppercase text-[#b9a7ff]">Форматы</p>
                 <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-tight sm:text-6xl">
-                  Возможно, это будет первый мультфильм вашего ребенка.
+                  Сезонные мастер-классы, интенсивы и творческие группы
                 </h2>
                 <p className="mt-5 max-w-xl text-lg leading-8 text-white/75">
-                  И тот самый момент, когда он увидит: его идеи могут стать настоящей историей.
+                  Для детей и подростков. Иногда проводятся семейные и взрослые программы. Следите за ближайшими
+                  наборами.
                 </p>
               </div>
               <div className="mt-10 flex flex-wrap gap-3">
-                {["5–8 участников", "10–13 лет", "финальная премьера"].map((item) => (
+                {["10–14 лет", "мастер-классы", "интенсивы"].map((item) => (
                   <span key={item} className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/80">
                     {item}
                   </span>

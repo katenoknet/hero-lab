@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: "https://www.herolab.studio/hero-card",
     images: [
       {
-        url: "/cards/author-back.png",
+        url: "/cards/author-back.jpg",
         width: 1536,
         height: 2752,
         alt: "Карта Героя HERO LAB"
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/cards/author-back.png"]
+    images: ["/cards/author-back.jpg"]
   }
 };
 

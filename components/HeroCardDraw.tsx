@@ -14,7 +14,7 @@ type HeroCard = {
   image: string;
 };
 
-const cardBackImage = "/cards/author-back.png";
+const cardBackImage = "/cards/author-back.jpg";
 
 const heroCards: HeroCard[] = [
   {
@@ -24,7 +24,7 @@ const heroCards: HeroCard[] = [
       "Каждое твое решение - это новый кадр, каждый выбор - поворот сюжета, каждое действие - шаг к жизни твоей мечты.",
     question: "Что в твоей жизни приносит тебе радость, и ты готов выбирать это чаще?",
     practice: "Напиши новый сценарий и сделай первый шаг уже сегодня.",
-    image: "/cards/author-front.png"
+    image: "/cards/author-front.jpg"
   }
 ];
 
@@ -100,7 +100,6 @@ export function HeroCardDraw() {
                       sizes="144px"
                       className="object-cover"
                       priority
-                      unoptimized
                     />
                   </div>
 
@@ -242,7 +241,6 @@ function CardImage({
             fill
             sizes="(min-width: 1200px) 340px, min(340px, 100vw)"
             className="object-cover"
-            unoptimized
             onError={onError}
           />
         )}

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: "https://www.herolab.studio/pricing",
     images: [
       {
-        url: "/images/author-ai-film-main.png",
+        url: "/images/author-ai-film-main-2.webp",
         width: 1536,
         height: 1024,
         alt: "Авторский AI-фильм HERO LAB"
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/author-ai-film-main.png"]
+    images: ["/images/author-ai-film-main-2.webp"]
   }
 };
 

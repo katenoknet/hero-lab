@@ -29,6 +29,16 @@ export function HeroCardExperience({ initialCardSlug }: { initialCardSlug?: stri
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  function handleModeSelect(nextMode: CardMode) {
+    setMode(nextMode);
+    window.setTimeout(() => {
+      document.getElementById(nextMode === "random" ? "random-picker" : "intuitive-picker")?.scrollIntoView({
+        block: "start",
+        behavior: "smooth"
+      });
+    }, 80);
+  }
+
   function updateSelectedCard(card: HeroCard, nextMode: CardMode) {
     setSelectedCard(card);
     setMode(nextMode);
@@ -87,7 +97,7 @@ export function HeroCardExperience({ initialCardSlug }: { initialCardSlug?: stri
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[42rem] animate-cinema-pan opacity-25 [background:linear-gradient(115deg,transparent_0%,rgba(255,255,255,.09)_36%,transparent_62%)]" />
 
       <div className="section-shell relative z-10 py-14 sm:py-20 lg:py-24">
-        <IntroSection onModeSelect={setMode} />
+        <IntroSection onModeSelect={handleModeSelect} />
 
         <section className="mt-12" aria-live="polite">
           {mode === "intuitive" && !selectedCard ? (
@@ -505,10 +515,28 @@ function CardMeaning({
 
           <div className="mt-9 flex flex-col gap-3 lg:flex-row lg:items-center">
             <Link
-              href="/private"
+              href="/practice"
+              data-track-event="cta_click"
+              data-track-payload={JSON.stringify({
+                cta: "Начать практику",
+                placement: "hero_card_result",
+                target: "/practice"
+              })}
               className="inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-[#1d122d] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_18px_54px_rgba(29,18,45,0.2)] transition hover:-translate-y-0.5 hover:bg-[#2a1a42] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
             >
               Начать практику
+            </Link>
+            <Link
+              href="/private"
+              data-track-event="cta_click"
+              data-track-payload={JSON.stringify({
+                cta: "Записаться на разбор",
+                placement: "hero_card_result",
+                target: "/private"
+              })}
+              className="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-[#d8d2ec] bg-white/42 px-7 py-3.5 text-sm font-semibold text-[#4e405f] transition hover:-translate-y-0.5 hover:border-[#7a62b7] hover:bg-white/72 hover:text-[#1d122d] focus:outline-none focus:ring-2 focus:ring-[#7a62b7] focus:ring-offset-2"
+            >
+              Записаться на разбор
             </Link>
             <ShareActions card={card} onToast={onToast} />
           </div>
@@ -790,7 +818,6 @@ function CardArtwork({
           sizes="(min-width: 1024px) 430px, (min-width: 640px) 34vw, 260px"
           className="h-full w-full object-contain"
           priority={priority}
-          unoptimized
           onError={onImageError}
         />
       )}
@@ -813,7 +840,6 @@ function CardMeaningImage({ card, priority }: { card: HeroCard; priority: boolea
         sizes="(min-width: 1024px) 430px, (min-width: 640px) 34vw, 260px"
         className="h-full w-full object-contain"
         priority={priority}
-        unoptimized
       />
     </div>
   );

@@ -494,7 +494,7 @@ export function HomeUniverse() {
             </RevealSection>
             <RevealSection delay={140} className="min-h-[460px] overflow-hidden rounded-[var(--hl-card-radius)] border border-white/10 bg-white/5 p-3 shadow-[0_32px_120px_rgba(0,0,0,0.35)] backdrop-blur">
               <Image
-                src="/images/author-ai-film-main.png"
+                src="/images/author-ai-film-main-2.webp"
                 alt="До и после: авторский AI-фильм раскрывает историю героя"
                 width={1536}
                 height={1024}

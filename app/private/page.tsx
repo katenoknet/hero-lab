@@ -76,6 +76,8 @@ const formats = [
     badge: "до 3 часов",
     description:
       "Если вы хотите разобраться с одним важным жизненным вопросом, увидеть ситуацию со стороны и понять следующий шаг.",
+    image: "/images/private-session-map.jpg",
+    imageAlt: "Пример Карты Героя по результату первой сессии",
     features: [
       "до 3 часов индивидуальной работы онлайн",
       "исследование одного жизненного этапа или события",
@@ -96,6 +98,8 @@ const formats = [
     label: "Рекомендуем",
     description:
       "Для тех, кто готов увидеть свою историю как единое целое и создать визуальную карту новой версии себя.",
+    image: "/images/private-mentorship-map.jpg",
+    imageAlt: "Пример маршрутной карты менторства к новой жизни",
     features: [
       "3 индивидуальные встречи до 3 часов каждая",
       "глубокое исследование жизненного пути",
@@ -348,6 +352,17 @@ export default function PrivatePage() {
                     {format.description}
                   </p>
 
+                  <div className="mt-7 overflow-hidden rounded-[1.5rem] border border-[#e6deee] bg-[#fbfaff] p-2 shadow-[0_18px_58px_rgba(29,18,45,0.05)]">
+                    <Image
+                      src={format.image}
+                      alt={format.imageAlt}
+                      width={1280}
+                      height={853}
+                      sizes="(min-width: 1024px) 42vw, 100vw"
+                      className="aspect-[1280/853] w-full rounded-[1.2rem] object-cover"
+                    />
+                  </div>
+
                   <ul className="mt-7 space-y-3 text-sm leading-6 text-[#392c50]">
                     {format.features.map((feature) => (
                       <li key={feature} className="flex gap-3">
@@ -411,10 +426,10 @@ export default function PrivatePage() {
 
           <div className="overflow-hidden rounded-[2rem] border border-white/70 bg-white p-3 shadow-[0_24px_90px_rgba(122,98,183,0.14)]">
             <Image
-              src="/images/hero-map-result.png"
+              src="/images/hero-map-result.jpg"
               alt="Пример персональной Карты Героя с жизненными циклами, эмоциями и ресурсами"
-              width={2400}
-              height={1350}
+              width={1672}
+              height={941}
               sizes="(min-width: 1024px) 52vw, 100vw"
               className="h-auto w-full rounded-[1.5rem]"
             />
@@ -449,30 +464,21 @@ export default function PrivatePage() {
       </section>
 
       <section className="bg-[#fbfaff] py-16 sm:py-20">
-        <div className="section-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <div className="relative">
+        <div className="section-shell">
+          <div className="relative mx-auto max-w-5xl">
             <div className="absolute -inset-6 rounded-[3rem] bg-[#d9c8ff]/45 blur-3xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white p-3 shadow-[0_24px_90px_rgba(122,98,183,0.14)]">
-              <Image
-                src="/images/kristina-portrait-main.jpg"
-                alt="Кристина Коробкова"
-                width={590}
-                height={886}
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="aspect-[4/5] w-full rounded-[1.5rem] object-cover object-top"
-              />
+              <video
+                className="aspect-[53/30] w-full rounded-[1.5rem] object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label="Видео о методе Путь героя"
+              >
+                <source src="/videos/private-method.mp4" type="video/mp4" />
+              </video>
             </div>
-          </div>
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#7a62b7]">
-              Кристина Коробкова
-            </p>
-            <h2 className="mt-4 text-4xl font-semibold leading-tight text-[#17121f] sm:text-6xl">
-              Автор и проводник метода
-            </h2>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-[#62556f]">
-              Кристина помогает увидеть личную историю как визуальный путь: с героем, поворотными точками, ресурсами и новой главой.
-            </p>
           </div>
         </div>
       </section>
